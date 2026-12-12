@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>人生十年 ·《禮記·曲禮上》卷軸故事</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css">
+<style>
+:root{
+  --paper:#f6ecd7; --paper2:#efe0c2; --surface:#fbf4e4; --surface2:#f3e7cd;
+  --ink:#2e2622; --ink2:#5a4c40; --line:#d8c5a0; --line2:#c9b489;
+  --cinnabar:#d94f3d; --gold:#e8a33d; --jade:#4e9d7c; --indigo:#33628f; --plum:#c2557a;
+  --accent:#4e9d7c; --accent2:#e8a33d;
+  --scrim:rgba(46,38,34,.55);
+  --head-h:64px; --foot-h:96px;
+  --shadow:0 10px 30px rgba(46,38,34,.14);
+}
+body.night{
+  --paper:#1d1814; --paper2:#241d17; --surface:#2a221a; --surface2:#332a20;
+  --ink:#f0e4cc; --ink2:#c9b998; --line:#4a3d2e; --line2:#5a4c3a;
+  --scrim:rgba(10,8,6,.66);
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Noto Sans TC',system-ui,sans-serif;
+  color:var(--ink); background:var(--paper);
+  background-image:
+    radial-gradient(1100px 600px at 12% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(900px 600px at 108% 12%, color-mix(in srgb, var(--accent2) 16%, transparent), transparent 60%),
+    radial-gradient(800px 700px at 50% 118%, color-mix(in srgb, var(--plum) 10%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--paper), var(--paper2));
+  background-attachment:fixed;
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+  transition:background-color .6s,color .6s;
+}
+*{scrollbar-width:thin;scrollbar-color:var(--accent) var(--paper2)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--accent),var(--accent2));border-radius:8px;border:2px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+body.night .grain{mix-blend-mode:screen;opacity:.06}
+#topProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--cinnabar));transition:width .2s linear;box-shadow:0 0 8px var(--accent)}
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;height:var(--head-h);z-index:40;
+  display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal-logo{width:40px;height:40px;flex:none;border-radius:9px;background:linear-gradient(150deg,#e2453c,#b03a2c);
+  color:#fff8ec;display:grid;place-items:center;font-family:'Noto Serif TC',serif;font-weight:900;font-size:23px;
+  box-shadow:0 3px 8px rgba(176,58,44,.4), inset 0 0 0 2px rgba(255,248,236,.35);transform:rotate(-3deg)}
+.brand h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:21px;letter-spacing:2px;line-height:1.1;white-space:nowrap}
+.brand p{font-size:11px;color:var(--ink2);letter-spacing:1px;white-space:nowrap}
+#chapterPill{margin-left:6px;font-size:13px;color:var(--ink2);background:var(--surface2);
+  border:1px solid var(--line);padding:6px 13px;border-radius:999px;white-space:nowrap}
+#chapterPill b{color:var(--accent);font-weight:700}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:'Noto Sans TC',sans-serif;font-weight:500;
+  font-size:13px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);
+  padding:8px 13px;border-radius:11px;cursor:pointer;transition:.18s;white-space:nowrap;line-height:1}
+.btn svg{flex:none}
+.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 25%,transparent)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.on{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:linear-gradient(150deg,var(--cinnabar),#b03a2c);color:#fff8ec;border-color:#b03a2c}
+.btn.primary:hover{color:#fff;box-shadow:0 6px 18px rgba(176,58,44,.45)}
+.btn.big{font-size:16px;padding:14px 24px;border-radius:14px;font-weight:700}
+.eq{display:inline-flex;gap:2.5px;align-items:flex-end;height:14px;width:15px}
+.eq i{width:3px;background:currentColor;border-radius:2px;height:4px}
+#btnMusic.on .eq i{animation:eq 1s ease-in-out infinite}
+#btnMusic.on .eq i:nth-child(2){animation-delay:.25s}
+#btnMusic.on .eq i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+/* ---------- layout ---------- */
+main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:16px;
+  padding:calc(var(--head-h) + 14px) 18px calc(var(--foot-h) + 12px);height:100dvh}
+.stage-col{display:flex;flex-direction:column;min-height:0;gap:12px}
+#stageBox{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:3px solid #8a5a3b;outline:1.5px solid var(--gold);outline-offset:3px;
+  box-shadow:var(--shadow), inset 0 0 60px rgba(138,90,59,.12)}
+body.night #stageBox{border-color:#5a4c3a}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#hintTap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) translateY(8px);z-index:4;
+  background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--paper);font-size:12.5px;letter-spacing:1px;
+  padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.4s}
+#hintTap.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* control bar */
+#controlBar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:11px 13px;border-radius:14px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ctl-group{display:flex;align-items:center;gap:7px}
+.ctl-sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+.ctl-label{font-size:11.5px;color:var(--ink2);letter-spacing:1px;white-space:nowrap}
+select{font-family:inherit;font-size:13px;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:9px;padding:7px 9px;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;width:88px;height:6px;border-radius:6px;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  background:var(--gold);border:2.5px solid var(--ink);box-shadow:0 2px 5px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--gold);border:2.5px solid var(--ink)}
+/* ---------- panel ---------- */
+#panel{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:13px;padding-right:3px}
+.card{background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);
+  border-radius:15px;padding:17px 18px;box-shadow:var(--shadow);position:relative}
+.card h3{font-family:'Noto Serif TC',serif;font-weight:900;font-size:14px;letter-spacing:3px;color:var(--accent);
+  display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.card h3::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--cinnabar);transform:rotate(45deg)}
+.panel-head{display:flex;align-items:center;gap:13px}
+#panelSeal{width:52px;height:52px;flex:none;border-radius:11px;background:linear-gradient(150deg,#e2453c,#b03a2c);
+  color:#fff8ec;display:grid;place-items:center;font-family:'Noto Serif TC',serif;font-weight:900;font-size:31px;
+  box-shadow:0 4px 10px rgba(176,58,44,.4), inset 0 0 0 2px rgba(255,248,236,.35);transform:rotate(-3deg)}
+.panel-head .ph-txt b{display:block;font-family:'Noto Serif TC',serif;font-weight:900;font-size:19px;letter-spacing:1px}
+.panel-head .ph-txt span{font-size:12px;color:var(--ink2)}
+#classicCard{border-left:4px solid var(--cinnabar)}
+#classicText{font-family:'Noto Serif TC',serif;font-weight:700;font-size:27px;line-height:1.75;letter-spacing:2px}
+#classicText b{color:var(--accent);font-weight:900}
+#classicText ruby rt{font-size:11px;color:var(--accent2);font-weight:500;letter-spacing:0}
+#glossRow{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:999px;padding:6px 13px;cursor:pointer;transition:.18s;font-family:inherit}
+.chip b{font-family:'Noto Serif TC',serif;font-weight:900;font-size:17px;color:var(--ink)}
+.chip span{font-size:11px;color:var(--accent)}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
+#vernCard{cursor:pointer}
+#vernText{font-size:15px;line-height:1.95;color:var(--ink);min-height:3.6em;letter-spacing:.4px}
+#vernText::after{content:'▍';color:var(--accent);animation:caret 1s steps(1) infinite}
+#vernCard.done #vernText::after{content:''}
+@keyframes caret{50%{opacity:0}}
+.vern-hint{font-size:11px;color:var(--ink2);margin-top:9px;opacity:.75}
+#noteCard{opacity:0;transform:translateY(10px);transition:.6s;border-left:4px solid var(--gold)}
+#noteCard.show{opacity:1;transform:translateY(0)}
+#noteText{font-size:13.5px;line-height:1.9;color:var(--ink2)}
+#seenNote{font-size:12px;color:var(--ink2);text-align:center;letter-spacing:1px;padding:2px 0 6px}
+/* ---------- timeline ---------- */
+footer{position:fixed;left:0;right:0;bottom:0;height:var(--foot-h);z-index:40;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:flex;align-items:center;padding:0 14px}
+#tlTrack{position:relative;display:flex;align-items:center;gap:2px;width:100%;overflow-x:auto;padding:8px 4px;scroll-behavior:smooth}
+.tl-line{position:absolute;left:30px;right:30px;top:31px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--jade),var(--gold),var(--cinnabar),var(--plum),var(--indigo));opacity:.4;pointer-events:none}
+.tl-node{position:relative;flex:1;min-width:72px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:none;border:none;cursor:pointer;padding:2px 4px;font-family:inherit}
+.nwrap{position:relative;width:46px;height:46px}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:3}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8}
+.tl-node .n{position:absolute;inset:4px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface2);border:1.5px solid var(--line);font-family:'Noto Serif TC',serif;font-weight:900;
+  font-size:14px;color:var(--ink2);transition:.25s}
+.tl-node .t{font-size:11px;color:var(--ink2);letter-spacing:1px;white-space:nowrap}
+.tl-node:hover .n{border-color:var(--accent);color:var(--accent);transform:scale(1.06)}
+.tl-node.active .n{background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000));color:#fff8ec;border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 45%,transparent)}
+.tl-node.active .t{color:var(--accent);font-weight:700}
+.seal-dot{position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:3px;background:var(--cinnabar);
+  opacity:0;transform:rotate(45deg) scale(.5);transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tl-node.seen .seal-dot{opacity:1;transform:rotate(45deg) scale(1)}
+/* ---------- cover ---------- */
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;overflow:auto;
+  background:radial-gradient(1000px 600px at 20% 0%, #fdf6e0, transparent 60%),linear-gradient(160deg,#f6ecd7,#efe0c2);
+  transition:opacity .8s,transform .8s}
+#cover.leave{opacity:0;transform:scale(1.03);pointer-events:none}
+.cover-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:34px;align-items:center;max-width:1180px;width:100%}
+.cover-art{border-radius:18px;overflow:hidden;border:3px solid #8a5a3b;outline:1.5px solid var(--gold);outline-offset:4px;box-shadow:0 20px 50px rgba(46,38,34,.25)}
+.cover-art svg{display:block;width:100%;height:auto}
+.cover-side{display:flex;gap:22px;align-items:flex-start;justify-content:center}
+.cover-title{writing-mode:vertical-rl;font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(56px,8vw,92px);
+  letter-spacing:10px;color:var(--ink);line-height:1;display:flex}
+.cover-title span{display:inline-block;animation:coverChar .8s cubic-bezier(.2,.8,.2,1) both}
+.cover-title span:nth-child(2){animation-delay:.12s}.cover-title span:nth-child(3){animation-delay:.24s}.cover-title span:nth-child(4){animation-delay:.36s}
+@keyframes coverChar{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.cover-text{display:flex;flex-direction:column;gap:16px;max-width:300px}
+.cover-kicker{font-size:13px;letter-spacing:3px;color:var(--cinnabar);font-weight:700}
+.cover-sub{font-size:14.5px;line-height:2;color:var(--ink2)}
+.cover-btns{display:flex;flex-direction:column;gap:11px}
+.cover-hint{font-size:11.5px;line-height:1.9;color:var(--ink2);opacity:.8}
+.cover-seal{width:44px;height:44px;border-radius:9px;background:linear-gradient(150deg,#e2453c,#b03a2c);color:#fff8ec;
+  display:grid;place-items:center;font-family:'Noto Serif TC',serif;font-weight:900;font-size:15px;writing-mode:vertical-rl;
+  letter-spacing:2px;transform:rotate(-3deg);box-shadow:0 4px 10px rgba(176,58,44,.4)}
+/* ---------- modals ---------- */
+.modal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:22px;
+  background:var(--scrim);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:.3s}
+.modal.open{opacity:1;pointer-events:auto}
+.dialog{background:var(--surface);border:1px solid var(--line);border-radius:20px;max-width:1060px;width:100%;
+  max-height:86dvh;overflow-y:auto;padding:26px 28px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.4);
+  transform:translateY(18px) scale(.98);transition:.35s cubic-bezier(.2,.8,.2,1)}
+.modal.open .dialog{transform:translateY(0) scale(1)}
+.modal-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--surface2);color:var(--ink);font-size:18px;cursor:pointer;transition:.18s;line-height:1}
+.modal-x:hover{border-color:var(--cinnabar);color:var(--cinnabar);transform:rotate(90deg)}
+.dialog h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:25px;letter-spacing:2px;margin-bottom:5px}
+.dialog .sub{font-size:13px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+#ovGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.ov-card{display:flex;flex-direction:column;text-align:left;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s;font-family:inherit;padding:0}
+.ov-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 28%,transparent)}
+.ov-svg{display:block;aspect-ratio:5/3;overflow:hidden;border-bottom:1.5px solid var(--line)}
+.miniSvg{width:100%;height:100%;display:block}
+.miniSvg *{animation-play-state:paused!important}
+.ov-card:hover .miniSvg *{animation-play-state:running!important}
+.ov-cap{padding:11px 13px;display:flex;flex-direction:column;gap:3px}
+.ov-cap b{font-family:'Noto Serif TC',serif;font-weight:900;font-size:15px;color:var(--ink)}
+.ov-cap i{font-style:normal;font-size:11px;color:var(--accent)}
+.ov-cap em{font-style:normal;font-size:12px;color:var(--ink2);line-height:1.6}
+#ftCols{display:flex;flex-direction:row-reverse;gap:20px;overflow-x:auto;padding:18px 6px 22px;justify-content:flex-start}
+.ft-col{writing-mode:vertical-rl;max-height:380px;display:flex;gap:12px;align-items:flex-start}
+.ft-tag{writing-mode:vertical-rl;font-size:12px;color:#fff8ec;background:var(--cinnabar);border-radius:6px;
+  padding:9px 4px;letter-spacing:3px;font-weight:700;flex:none}
+.ft-col p{font-family:'Noto Serif TC',serif;font-weight:700;font-size:23px;line-height:2.1;letter-spacing:5px;color:var(--ink)}
+.ft-vernic{margin-top:8px;border-top:1px dashed var(--line);padding-top:16px}
+.ft-vernic h4{font-family:'Noto Serif TC',serif;font-size:14px;letter-spacing:2px;color:var(--accent);margin-bottom:9px}
+#ftVern{font-size:13px;line-height:2;color:var(--ink2);white-space:pre-line;max-height:180px;overflow-y:auto}
+.ft-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* ---------- toast & gloss ---------- */
+#toast{position:fixed;left:50%;bottom:calc(var(--foot-h) + 16px);transform:translateX(-50%) translateY(14px);z-index:65;
+  background:var(--ink);color:var(--paper);font-size:13.5px;letter-spacing:1px;padding:11px 22px;border-radius:999px;
+  border:1px solid var(--gold);opacity:0;pointer-events:none;transition:.35s;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#glossPop{position:fixed;z-index:66;width:230px;background:var(--surface);border:1.5px solid var(--accent);border-radius:14px;
+  padding:15px 17px;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(6px);transition:.22s}
+#glossPop.show{opacity:1;transform:translateY(0)}
+#glossPop b{font-family:'Noto Serif TC',serif;font-weight:900;font-size:30px;color:var(--ink)}
+#glossPop i{font-style:normal;font-size:13px;color:var(--accent);margin-left:9px}
+#glossPop p{font-size:13px;line-height:1.8;color:var(--ink2);margin-top:7px}
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  body{overflow:auto}
+  main{grid-template-columns:1fr;height:auto;min-height:100dvh;padding-bottom:calc(var(--foot-h) + 16px)}
+  #stageBox{flex:none;aspect-ratio:5/3}
+  #panel{overflow:visible}
+  .cover-inner{grid-template-columns:1fr;gap:24px}
+  .cover-side{justify-content:flex-start}
+  #ovGrid{grid-template-columns:repeat(2,1fr)}
+  #chapterPill{display:none}
+}
+@media (max-width:640px){
+  :root{--head-h:58px;--foot-h:88px}
+  .brand p{display:none}
+  .brand h1{font-size:18px}
+  .btn span{display:none}
+  .btn{padding:9px 10px}
+  #btnMusic span:last-child{display:inline}
+  .cover-side{flex-direction:row}
+  .cover-title{font-size:52px;letter-spacing:6px}
+  #ovGrid{grid-template-columns:1fr}
+  #classicText{font-size:23px}
+  .ctl-label{display:none}
+  input[type=range]{width:64px}
+  .dialog{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="topProgress"></div>
+
+<header>
+  <div class="brand">
+    <span class="seal-logo">禮</span>
+    <div><h1>人生十年</h1><p>《禮記·曲禮上》卷軸故事</p></div>
+  </div>
+  <div id="chapterPill"></div>
+  <div class="top-actions">
+    <button class="btn on" id="btnMusic" aria-pressed="true" title="一鍵靜音／開啟配樂"></button>
+    <button class="btn" id="btnVoice" title="語音朗讀原文與白話"></button>
+    <button class="btn" id="btnOverview" title="九幕全覽">全覽</button>
+    <button class="btn" id="btnFulltext" title="原文全錄">全文</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage-col">
+    <div id="stageBox">
+      <svg id="stage" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="古風人生故事場景"></svg>
+      <canvas id="fx"></canvas>
+      <div id="hintTap">點點畫中人物，聽他們說一句話 ✦</div>
+    </div>
+    <div id="controlBar">
+      <div class="ctl-group">
+        <button class="btn" id="btnPlay" aria-pressed="true"></button>
+        <button class="btn" id="btnPrev" title="上一幕"></button>
+        <button class="btn" id="btnNext" title="下一幕"></button>
+      </div>
+      <span class="ctl-sep"></span>
+      <div class="ctl-group"><span class="ctl-label">節奏</span>
+        <select id="selSpeed" aria-label="播放節奏"><option value="0.7">慢</option><option value="1" selected>中</option><option value="1.6">快</option></select>
+      </div>
+      <div class="ctl-group"><span class="ctl-label">音量</span><input type="range" id="rngVol" min="0" max="1" step="0.05" value="0.65" aria-label="配樂音量"></div>
+      <div class="ctl-group"><span class="ctl-label">花雨</span><input type="range" id="rngFx" min="0" max="2" step="0.1" value="1" aria-label="粒子密度"></div>
+      <span class="ctl-sep"></span>
+      <div class="ctl-group">
+        <button class="btn" id="btnNight" title="夜讀模式"></button>
+        <button class="btn" id="btnRandom" title="隨機一幕"></button>
+        <button class="btn" id="btnReset" title="回到卷首"></button>
+        <button class="btn" id="btnDownload" title="下載此幕 SVG"></button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div class="card panel-head">
+      <span id="panelSeal">幼</span>
+      <div class="ph-txt"><b id="panelAge">十歲</b><span>人生長卷 · 以此十年為一格</span></div>
+    </div>
+    <div class="card" id="classicCard">
+      <h3>原 文</h3>
+      <div id="classicText"></div>
+    </div>
+    <div id="glossRow"></div>
+    <div class="card" id="vernCard">
+      <h3>白話解說</h3>
+      <p id="vernText"></p>
+      <p class="vern-hint">▸ 點一下卡片，可立即顯示全文</p>
+    </div>
+    <div class="card" id="noteCard">
+      <h3>知識補帖</h3>
+      <p id="noteText"></p>
+    </div>
+    <p id="seenNote"></p>
+  </aside>
+</main>
+
+<footer><div id="tlTrack"></div></footer>
+
+<div id="cover">
+  <div class="cover-inner">
+    <div class="cover-art"><svg id="coverSvg" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" aria-label="人生十年角色長卷"></svg></div>
+    <div class="cover-side">
+      <h2 class="cover-title"><span>人</span><span>生</span><span>十</span><span>年</span></h2>
+      <div class="cover-text">
+        <span class="cover-seal">禮記</span>
+        <p class="cover-kicker">《禮記·曲禮上》· 互動卷軸故事</p>
+        <p class="cover-sub">從十歲到百歲，九幕可愛的古風人生小劇場。<br>配樂 ・ 白話解說 ・ 人物互動 ・ SVG 收藏。</p>
+        <div class="cover-btns">
+          <button class="btn primary big" id="btnStart">♪ 展開長卷</button>
+          <button class="btn big" id="btnStartMute">靜音展開</button>
+        </div>
+        <p class="cover-hint">點擊開始即播放古風配樂，右上可一鍵靜音。<br>支援 ← → 換幕、空白鍵播放／暫停、M 靜音。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="ovModal" role="dialog" aria-modal="true" aria-label="九幕全覽">
+  <div class="dialog">
+    <button class="modal-x" aria-label="關閉">✕</button>
+    <h2>人生長卷 · 九幕全覽</h2>
+    <p class="sub">點選任一幕，即可跳至該段人生風景。</p>
+    <div id="ovGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="ftModal" role="dialog" aria-modal="true" aria-label="原文全錄">
+  <div class="dialog">
+    <button class="modal-x" aria-label="關閉">✕</button>
+    <h2 id="ftHead">卷首 · 原文全錄</h2>
+    <p class="sub" id="ftSub">《禮記·曲禮上》——以十年為一格，量出一生的溫度。</p>
+    <div id="ftCols"></div>
+    <div class="ft-vernic"><h4>白話總覽</h4><div id="ftVern"></div></div>
+    <div class="ft-actions">
+      <button class="btn" id="ftCopy">複製全文</button>
+      <button class="btn" id="ftDown">下載此幕 SVG</button>
+      <button class="btn primary" id="ftRestart">回到卷首</button>
+      <button class="btn" id="ftClose">繼續品味</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="glossPop"></div>
+
+<script>
+'use strict';
+/* ================= DATA ================= */
+const FULLTEXT='人生十年曰幼，學。二十曰弱，冠。三十曰壯，有室。四十曰強，而仕。五十曰艾，服官政。六十曰耆，指使。七十曰老，而傳。八十、九十曰耄，七年曰悼，悼與耄雖有罪，不加刑焉。百年曰期，頤。';
+const ORD=['壹','貳','參','肆','伍','陸','柒','捌','玖'];
+const CH=[
+{num:'十',age:'十歲',name:'幼・學',seal:'幼',sub:'曰幼・學',classic:'人生十年曰幼，學。',html:'人生十年曰<ruby>幼<rt>ㄧㄡˋ</rt></ruby>，<b>學</b>。',vern:'人到了十歲，稱為「幼」。這個年紀的孩子，正是啟蒙求學的開始——走進學堂，學習識字、算數與基本的禮節。古人認為教育要趁早，就像小樹要在春天扶正。',note:'《禮記·內則》說孩子「十年，出就外傅，居宿於外，學書計」——十歲離家跟老師住校讀書，學寫字與算術，可見古人多麼重視基礎教育。',gloss:[{w:'幼',z:'ㄧㄡˋ',m:'年少之時，十歲之稱。'},{w:'學',z:'ㄒㄩㄝˊ',m:'啟蒙求學，學書計與禮節。'}],dur:16,tempo:88,root:392.0,pal:{sky1:'#e8f4e4',sky2:'#fdf6e0',far1:'#a8cdb0',far2:'#7fb08f',g1:'#cfe3ae',g2:'#b2d292',acc:'#4e9d7c',acc2:'#e8a33d',sun:'#ffd98a',fxType:'petal',fx:['#f6c9d4','#fde8ee','#eaf4d9']}},
+{num:'二十',age:'二十歲',name:'弱・冠',seal:'弱',sub:'曰弱・冠',classic:'二十曰弱，冠。',html:'二十曰<ruby>弱<rt>ㄖㄨㄛˋ</rt></ruby>，<b>冠</b>。',vern:'二十歲稱為「弱」——身體雖然長大了，但還不夠強壯，所以叫「弱」。這一年要舉行「冠禮」：把頭髮盤起、戴上成人的帽子，從此被當作大人看待，要為自己的言行負責。',note:'冠禮要「三加」：先加緇布冠、再加皮弁、三加爵弁，一次比一次尊貴，稱為「三加彌尊」。古人視冠禮為「禮之始也」，詳見《儀禮·士冠禮》。',gloss:[{w:'弱',z:'ㄖㄨㄛˋ',m:'體猶未壯，二十之稱。'},{w:'冠',z:'ㄍㄨㄢˋ',m:'行冠禮、加冠，示成年。'}],dur:16,tempo:84,root:440.0,pal:{sky1:'#ffe9e0',sky2:'#fff4e2',far1:'#dcaaa4',far2:'#bd838b',g1:'#ecd6ab',g2:'#dcc090',acc:'#d94f3d',acc2:'#e8a33d',sun:'#ffb27a',fxType:'petal',fx:['#f4a7b9','#fbc9d6','#ffe3ea']}},
+{num:'三十',age:'三十歲',name:'壯・室',seal:'壯',sub:'曰壯・有室',classic:'三十曰壯，有室。',html:'三十曰<ruby>壯<rt>ㄓㄨㄤˋ</rt></ruby>，<b>有室</b>。',vern:'三十歲稱為「壯」，身體與心智都進入壯盛之年。「有室」就是娶妻成家——有了自己的家庭，人生從「被照顧」轉為「照顧別人」，肩上多了責任，也多了歸屬。',note:'孔子說「三十而立」，與《禮記》的「壯有室」相呼應：立身、立家、立業。古人以「室」稱妻，「有室」即成家。',gloss:[{w:'壯',z:'ㄓㄨㄤˋ',m:'強盛之年，三十之稱。'},{w:'室',z:'ㄕˋ',m:'家室、妻室；有室即成家。'}],dur:15,tempo:96,root:523.25,pal:{sky1:'#ffd9c0',sky2:'#ffefd4',far1:'#d0906c',far2:'#b06a52',g1:'#e8c48e',g2:'#d9b076',acc:'#e2453c',acc2:'#e8a33d',sun:'#ffcf6e',fxType:'confetti',fx:['#e2453c','#e8a33d','#f4a7b9','#ffd98a']}},
+{num:'四十',age:'四十歲',name:'強・仕',seal:'強',sub:'曰強・而仕',classic:'四十曰強，而仕。',html:'四十曰<ruby>強<rt>ㄑㄧㄤˊ</rt></ruby>，<b>而仕</b>。',vern:'四十歲稱為「強」，智力與體力都堅強成熟、遇事不惑。「而仕」是說可以出仕做官、承擔公職——把半生所學，拿去為眾人做事。',note:'孔子「四十而不惑」。古人認為四十歲經驗與判斷力俱足，是從「做事的人」變成「扛事的人」的年紀。',gloss:[{w:'強',z:'ㄑㄧㄤˊ',m:'堅定成熟，四十之稱。'},{w:'仕',z:'ㄕˋ',m:'出仕任官，承擔公職。'}],dur:15,tempo:80,root:293.66,pal:{sky1:'#cfe6f0',sky2:'#eef6ec',far1:'#7f9fb2',far2:'#567d94',g1:'#ccd9ac',g2:'#b6c792',acc:'#33628f',acc2:'#4e9d7c',sun:'#fff0b8',fxType:'leaf',fx:['#7fae7a','#a3c48f','#5c9e6f']}},
+{num:'五十',age:'五十歲',name:'艾・政',seal:'艾',sub:'曰艾・服官政',classic:'五十曰艾，服官政。',html:'五十曰<ruby>艾<rt>ㄞˋ</rt></ruby>，<b>服官政</b>。',vern:'五十歲稱為「艾」——鬢髮漸漸灰白，像艾草葉背的顏色。「服官政」是主持官府的政事：不再只是執行，而是掌舵決策，以閱歷與穩重帶領眾人。',note:'艾草葉背呈灰白色，古人借「艾」形容斑白的鬢髮。孔子說「五十而知天命」，明白什麼該做、什麼不必強求。',gloss:[{w:'艾',z:'ㄞˋ',m:'鬢髮斑白如艾草，五十之稱。'},{w:'服',z:'ㄈㄨˊ',m:'擔任、執掌。'},{w:'政',z:'ㄓㄥˋ',m:'官府政事。'}],dur:16,tempo:76,root:329.63,pal:{sky1:'#f6e6c4',sky2:'#fdf2da',far1:'#c8a670',far2:'#a5854f',g1:'#e0c894',g2:'#cdb278',acc:'#c98a2b',acc2:'#d94f3d',sun:'#ffcf6e',fxType:'spark',fx:['#f2c66d','#ffd98a','#e8a33d']}},
+{num:'六十',age:'六十歲',name:'耆・使',seal:'耆',sub:'曰耆・指使',classic:'六十曰耆，指使。',html:'六十曰<ruby>耆<rt>ㄑㄧˊ</rt></ruby>，<b>指使</b>。',vern:'六十歲稱為「耆」，年高德劭。「指使」不是貶義——不必再親自動手勞作，而是動口不動手，指點、安排晚輩去做事，經驗就是最大的貢獻。',note:'「耆」本義為老，六十曰耆；「指使」即指揮差遣，是資深的象徵。孔子「六十而耳順」，聽什麼都通達平順。',gloss:[{w:'耆',z:'ㄑㄧˊ',m:'六十之稱，年高德劭。'},{w:'指使',z:'ㄓˇ ㄕˇ',m:'指揮差遣晚輩做事。'}],dur:15,tempo:72,root:261.63,pal:{sky1:'#ffe8c6',sky2:'#fff3dc',far1:'#d0a05e',far2:'#b07f43',g1:'#e2c68c',g2:'#d0b074',acc:'#d98e2b',acc2:'#c2557a',sun:'#ffb27a',fxType:'leaf',fx:['#e8b23d','#f0c05a','#d98e2b']}},
+{num:'七十',age:'七十歲',name:'老・傳',seal:'老',sub:'曰老・而傳',classic:'七十曰老，而傳。',html:'七十曰<ruby>老<rt>ㄌㄠˇ</rt></ruby>，<b>而傳</b>。',vern:'七十歲稱為「老」。「而傳」——把家業、學問與人生經驗傳給子孫，正式交棒。傳承不是退場，而是把自己活成的智慧，交到下一代手上。',note:'孔子「七十而從心所欲，不踰矩」。古人七十致仕（退休），把職位與家業傳給後人，稱為「傳重」。',gloss:[{w:'老',z:'ㄌㄠˇ',m:'七十之稱。'},{w:'傳',z:'ㄔㄨㄢˊ',m:'傳授、交棒於子孫。'}],dur:15,tempo:66,root:220.0,pal:{sky1:'#f6cdb4',sky2:'#fbe6ca',far1:'#b07f92',far2:'#8a5f75',g1:'#dcb894',g2:'#c9a67e',acc:'#c2557a',acc2:'#e8a33d',sun:'#ff9a6e',fxType:'snow',fx:['#fff6ea','#fde8ee','#f6d9c4']}},
+{num:'八九十',age:'八十・九十歲 ＋ 七歲',name:'耄・悼',seal:'耄',sub:'恤幼敬老',classic:'八十、九十曰耄，七年曰悼，悼與耄雖有罪，不加刑焉。',html:'八十、九十曰<ruby>耄<rt>ㄇㄠˋ</rt></ruby>，七年曰<ruby>悼<rt>ㄉㄠˋ</rt></ruby>，悼與耄雖有罪，<b>不加刑焉</b>。',vern:'八、九十歲稱為「耄」，七歲的孩子稱為「悼」。「悼與耄雖有罪，不加刑焉」——這麼小的孩子與這麼老的長者，即使犯了過錯，也不對他們施加刑罰。法律之外，還有憐老恤幼的溫柔。',note:'這源自西周「三赦」之法：幼弱、老耄、蠢愚皆可赦。漢唐律法沿襲「恤刑」原則，是中華法系最早的「責任年齡」觀念之一。',gloss:[{w:'耄',z:'ㄇㄠˋ',m:'八十、九十歲之稱。'},{w:'悼',z:'ㄉㄠˋ',m:'七歲幼童之稱。'},{w:'刑',z:'ㄒㄧㄥˊ',m:'刑罰；不加刑即不施刑。'}],dur:19,tempo:74,root:261.63,pal:{sky1:'#dcebe2',sky2:'#f8eed8',far1:'#86a894',far2:'#5f8577',g1:'#d9cda6',g2:'#c6ba90',acc:'#4e9d7c',acc2:'#e8a33d',sun:'#ffd98a',fxType:'spark',fx:['#f2c66d','#ffe9b8','#b9e0c4']}},
+{num:'百',age:'百歲',name:'期・頤',seal:'期',sub:'期頤之壽',classic:'百年曰期，頤。',html:'百年曰<ruby>期<rt>ㄐㄧ</rt></ruby>，<b>頤</b>。',vern:'一百歲稱為「期」——人生百年，像四季走完一圈，圓滿了一個周期。「頤」是「養」的意思：飲食起居都需要兒孫奉養照顧。百歲人瑞被全家捧在手心，是福氣，也是孝的圓滿。',note:'「期」通「朞」，讀ㄐㄧ，是「一周年、一個周期」的意思；「頤」即頤養。後世祝壽常寫「期頤之壽」，便是百歲之祝。',gloss:[{w:'期',z:'ㄐㄧ',m:'通「朞」，百年為一周期。'},{w:'頤',z:'ㄧˊ',m:'養也，需兒孫奉養。'}],dur:17,tempo:60,root:196.0,pal:{sky1:'#e9eef4',sky2:'#fdf6e4',far1:'#a4b4c6',far2:'#7e93a8',g1:'#f0f1ea',g2:'#dde1d6',acc:'#d94f3d',acc2:'#e8a33d',sun:'#fff0c8',fxType:'snow',fx:['#ffffff','#f2f6fa','#ffd98a']}}
+];
+const SCENE_CSS=`
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.blink{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}93%,95%{transform:scaleY(.1)}}
+.wave{animation:wave 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:12% 82%}
+@keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+.point{animation:point 3s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 70%}
+@keyframes point{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.swaySoft{animation:sway 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.drift{animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+.float{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(10px,-14px) rotate(4deg)}}
+.steam{animation:steam 3s ease-in infinite}
+@keyframes steam{0%{transform:translateY(0);opacity:0}25%{opacity:.7}100%{transform:translateY(-26px);opacity:0}}
+.smoke{animation:steam 4.5s ease-in infinite}
+.twinkle{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.glow{animation:glowp 3s ease-in-out infinite}
+@keyframes glowp{0%,100%{opacity:.25}50%{opacity:.6}}
+.flutter{animation:flutter 9s ease-in-out infinite}
+@keyframes flutter{0%,100%{transform:translate(0,0)}25%{transform:translate(40px,-30px)}50%{transform:translate(90px,6px)}75%{transform:translate(30px,26px)}}
+.wag{animation:wag 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.swim{animation:swim 10s ease-in-out infinite}
+@keyframes swim{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+.sweep{animation:sweep 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 10%}
+@keyframes sweep{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.stampArm{animation:stamp 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 40%}
+@keyframes stamp{0%,55%,100%{transform:rotate(0deg) translateY(0)}25%{transform:rotate(-10deg) translateY(-8px)}35%{transform:rotate(2deg) translateY(4px)}}
+.sealmark{animation:sealpop 2.6s infinite}
+@keyframes sealpop{0%,32%{opacity:0}40%,100%{opacity:1}}
+.dangle{animation:sway 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+.enter{animation:enter .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.person{cursor:pointer;outline:none}
+.person:hover .bob{animation-duration:1.2s}
+.person:focus .bob{animation-duration:1.2s}
+.pulse{transform-box:fill-box;transform-origin:50% 100%}
+.hop{animation:hop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hop{0%{transform:scale(1,1)}30%{transform:scale(1.06,.92)}60%{transform:scale(.96,1.06) translateY(-10px)}100%{transform:scale(1,1)}}
+.bubble{pointer-events:none}
+.bubbleIn{animation:bubbleIn .35s cubic-bezier(.34,1.56,.64,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sign{font-family:'Noto Serif TC','Kaiti TC','KaiTi',serif;font-weight:900}
+.tiny{font-family:'Noto Serif TC','Kaiti TC','KaiTi',serif;font-weight:700}
+.nightveil{opacity:0;transition:opacity .8s}
+.stars{opacity:0;transition:opacity .8s}
+`;
+/* ================= SVG BUILDERS ================= */
+function person(o){
+  const x=o.x||0, y=o.y||0, s=o.s||1;
+  const robe=o.robe||'#33628f', trim=o.trim||'#e8a33d', skin=o.skin||'#ffe3c9';
+  const style=o.style||'bun';
+  const hc = style==='elder' ? (o.hair||'#dcd9d0') : (o.hair||'#3a3230');
+  const arm=o.arm||'down';
+  const bd=(o.bd||0).toFixed(2), bdr=(o.bdr||3.2).toFixed(2), dl=(o.dl||0).toFixed(2);
+  const cap=`<path d="M -46 -148 Q -50 -196 0 -199 Q 50 -196 46 -148 Q 28 -172 0 -173 Q -28 -172 -46 -148 Z" fill="${hc}"/>`;
+  let hx='';
+  if(style==='child'){hx=`<circle cx="-36" cy="-190" r="13" fill="${hc}"/><circle cx="36" cy="-190" r="13" fill="${hc}"/><circle cx="-36" cy="-178" r="4" fill="#d94f3d"/><circle cx="36" cy="-178" r="4" fill="#d94f3d"/>`;}
+  else if(style==='teen'){hx=`<ellipse cx="0" cy="-206" rx="12" ry="15" fill="${hc}"/><rect x="-17" y="-206" width="34" height="5" rx="2.5" fill="#e8a33d"/>`;}
+  else if(style==='guan'){hx=`<rect x="-17" y="-224" width="34" height="28" rx="5" fill="#3a3230"/><rect x="-26" y="-228" width="52" height="8" rx="4" fill="#2e2622"/><rect x="-17" y="-202" width="34" height="5" fill="#e8a33d"/>`;}
+  else if(style==='official'){hx=`<path d="M -34 -190 Q -36 -226 0 -226 Q 36 -226 34 -190 Z" fill="#2e2622"/><ellipse cx="-46" cy="-204" rx="15" ry="7" fill="#2e2622"/><ellipse cx="46" cy="-204" rx="15" ry="7" fill="#2e2622"/><rect x="-10" y="-232" width="20" height="8" rx="4" fill="#3a3230"/>`;}
+  else if(style==='elder'){hx=`<ellipse cx="0" cy="-204" rx="10" ry="13" fill="${hc}"/><rect x="-14" y="-204" width="28" height="4" rx="2" fill="#b9b5a8"/>`;}
+  else if(style==='lady'){hx=`<circle cx="-28" cy="-192" r="12" fill="${hc}"/><circle cx="28" cy="-192" r="12" fill="${hc}"/><ellipse cx="0" cy="-206" rx="15" ry="12" fill="${hc}"/><g class="dangle"><line x1="30" y1="-196" x2="34" y2="-178" stroke="#e8a33d" stroke-width="2"/><circle cx="34" cy="-175" r="4" fill="#e8a33d"/></g><circle cx="26" cy="-198" r="6" fill="#e2453c"/><circle cx="26" cy="-198" r="2.4" fill="#ffd98a"/>`;}
+  const brows=(style==='child')?'':`<path d="M -22 -165 Q -16 -169 -10 -165" stroke="${hc}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 10 -165 Q 16 -169 22 -165" stroke="${hc}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const eyes=(style==='elder')?`<path d="M -22 -150 Q -16 -157 -10 -150" stroke="#2e2622" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M 10 -150 Q 16 -157 22 -150" stroke="#2e2622" stroke-width="3.4" fill="none" stroke-linecap="round"/>`:`<g class="blink" style="animation-delay:-${bd}s"><ellipse cx="-16" cy="-150" rx="4.6" ry="6.6" fill="#2e2622"/><ellipse cx="16" cy="-150" rx="4.6" ry="6.6" fill="#2e2622"/><circle cx="-14.4" cy="-152.4" r="1.5" fill="#fff"/><circle cx="17.6" cy="-152.4" r="1.5" fill="#fff"/></g>`;
+  const mouth=(style==='elder')?`<path d="M -6 -130 Q 0 -125 6 -130" stroke="#a4553f" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M -7 -131 Q 0 -124 7 -131" stroke="#a4553f" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  let beard='';
+  if(o.beardLong){beard=`<path d="M -19 -122 Q -28 -70 0 -48 Q 28 -70 19 -122 Q 0 -112 -19 -122 Z" fill="#efece3" stroke="#d8d4c6" stroke-width="1.5"/><path d="M -13 -128 Q -6 -121 0 -126 Q 6 -121 13 -128" stroke="#efece3" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;}
+  else if(o.beard){beard=`<path d="M -19 -122 Q -24 -86 0 -74 Q 24 -86 19 -122 Q 0 -113 -19 -122 Z" fill="#efece3" stroke="#d8d4c6" stroke-width="1.5"/><path d="M -13 -128 Q -6 -121 0 -126 Q 6 -121 13 -128" stroke="#efece3" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;}
+  const armL=`<path d="M -28 -86 Q -52 -72 -50 -46" stroke="${robe}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="-50" cy="-44" r="8" fill="${skin}"/>`+(o.propL?`<g transform="translate(-50,-44)">${o.propL}</g>`:'');
+  let armR='';
+  if(arm==='wave'){armR=`<g class="wave" style="animation-delay:-${dl}s"><path d="M 28 -86 Q 54 -98 60 -116" stroke="${robe}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="61" cy="-118" r="8" fill="${skin}"/>${o.prop?`<g transform="translate(61,-118)">${o.prop}</g>`:''}</g>`;}
+  else if(arm==='reach'){armR=`<path d="M 28 -86 Q 56 -86 72 -78" stroke="${robe}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="74" cy="-77" r="8" fill="${skin}"/>${o.prop?`<g transform="translate(74,-77)">${o.prop}</g>`:''}`;}
+  else if(arm==='point'){armR=`<g class="point"><path d="M 28 -86 Q 58 -98 76 -108" stroke="${robe}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="78" cy="-110" r="8" fill="${skin}"/>${o.prop?`<g transform="translate(78,-110)">${o.prop}</g>`:''}</g>`;}
+  else if(arm==='stamp'){armR=`<g class="stampArm"><path d="M 28 -86 Q 56 -86 72 -78" stroke="${robe}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="74" cy="-77" r="8" fill="${skin}"/>${o.prop?`<g transform="translate(74,-77)">${o.prop}</g>`:''}</g>`;}
+  else{armR=`<path d="M 28 -86 Q 52 -72 50 -46" stroke="${robe}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="50" cy="-44" r="8" fill="${skin}"/>${o.prop?`<g transform="translate(50,-44)">${o.prop}</g>`:''}`;}
+  const rosette=o.rosette?`<circle cx="0" cy="-70" r="10" fill="#d94f3d"/><circle cx="0" cy="-70" r="4" fill="#ffd98a"/><path d="M -4 -62 L -10 -44 M 4 -62 L 10 -44" stroke="#d94f3d" stroke-width="5" stroke-linecap="round"/>`:'';
+  const talk=o.talk||'', nm=o.name||'人物';
+  return `<g class="person" transform="translate(${x},${y}) scale(${s})" data-talk="${talk}" data-name="${nm}" data-hx="${x}" data-hy="${(y-232*s).toFixed(1)}" tabindex="0" role="button" aria-label="${nm}，點按說話"><g class="pulse"><g class="bob" style="animation-delay:-${dl}s;animation-duration:${bdr}s"><ellipse cx="0" cy="4" rx="46" ry="10" fill="#2e2622" opacity=".12"/><path d="M -30 -96 C -44 -62 -50 -28 -48 -6 Q 0 12 48 -6 C 50 -28 44 -62 30 -96 Z" fill="${robe}"/><path d="M -47 -10 Q 0 8 47 -10 L 48 -6 Q 0 12 -48 -6 Z" fill="${trim}"/><rect x="-36" y="-56" width="72" height="11" rx="5" fill="${trim}"/><circle cx="0" cy="-50" r="5" fill="#2e2622" opacity=".25"/><path d="M -22 -98 L 0 -72 L 22 -98" stroke="#fff8ec" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M -22 -98 L 0 -72 L 22 -98" stroke="${trim}" stroke-width="4" fill="none" stroke-linecap="round"/>${rosette}${armL}${armR}<circle cx="-45" cy="-146" r="7" fill="${skin}"/><circle cx="45" cy="-146" r="7" fill="${skin}"/><circle cx="0" cy="-148" r="46" fill="${skin}"/>${cap}${hx}${brows}${eyes}<circle cx="-27" cy="-136" r="7" fill="#f5a8a0" opacity=".5"/><circle cx="27" cy="-136" r="7" fill="#f5a8a0" opacity=".5"/>${mouth}${beard}</g></g></g>`;
+}
+const propBrush=()=>`<g transform="rotate(24)"><rect x="-3" y="-36" width="6" height="32" rx="3" fill="#8a5a3b"/><path d="M -4 -6 Q 0 10 4 -6 Z" fill="#2e2622"/></g>`;
+const propSlips=()=>{let r='';for(let i=0;i<7;i++){r+=`<rect x="${-25+i*7.4}" y="-22" width="6" height="44" rx="2" fill="#e2cb96" stroke="#c9ae74" stroke-width="1"/>`;}return `<g transform="rotate(-6)">${r}<line x1="-27" y1="-12" x2="27" y2="-12" stroke="#8a5a3b" stroke-width="2"/><line x1="-27" y1="12" x2="27" y2="12" stroke="#8a5a3b" stroke-width="2"/></g>`;};
+const propScroll=(w)=>{w=w||64;return `<g><rect x="${-w/2}" y="-15" width="${w}" height="30" rx="3" fill="#fbf2dc" stroke="#d8c5a0" stroke-width="1.5"/><rect x="${-w/2-8}" y="-19" width="8" height="38" rx="4" fill="#8a5a3b"/><rect x="${w/2}" y="-19" width="8" height="38" rx="4" fill="#8a5a3b"/><line x1="${-w/2+8}" y1="-7" x2="${w/2-8}" y2="-7" stroke="#b9a98c" stroke-width="2"/><line x1="${-w/2+8}" y1="0" x2="${w/2-8}" y2="0" stroke="#b9a98c" stroke-width="2"/><line x1="${-w/2+8}" y1="7" x2="${w/2-14}" y2="7" stroke="#b9a98c" stroke-width="2"/></g>`;};
+const propHat=()=>`<g><rect x="-17" y="-30" width="34" height="26" rx="5" fill="#3a3230"/><rect x="-26" y="-34" width="52" height="8" rx="4" fill="#2e2622"/><rect x="-17" y="-9" width="34" height="5" fill="#e8a33d"/></g>`;
+const propTablet=()=>`<g transform="rotate(-8)"><rect x="-6" y="-36" width="12" height="46" rx="6" fill="#f6ead2" stroke="#d8c5a0" stroke-width="2"/></g>`;
+const propSeal=()=>`<g><rect x="-7" y="-32" width="14" height="12" rx="3" fill="#b03a2c"/><rect x="-11" y="-21" width="22" height="20" rx="4" fill="#d94f3d"/></g>`;
+const propStaff=()=>`<g><line x1="0" y1="-56" x2="0" y2="46" stroke="#8a5a3b" stroke-width="6" stroke-linecap="round"/><path d="M 0 -56 Q 0 -74 15 -71" stroke="#8a5a3b" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+const propBowl=()=>`<g><path d="M -16 -2 Q -16 12 0 12 Q 16 12 16 -2 Z" fill="#f2f6f4" stroke="#33628f" stroke-width="2.5"/><ellipse cx="0" cy="-2" rx="16" ry="4.5" fill="#ffffff" stroke="#33628f" stroke-width="2"/><line x1="8" y1="-4" x2="20" y2="-16" stroke="#8a5a3b" stroke-width="3" stroke-linecap="round"/><path class="steam" d="M -4 -10 Q -7 -16 -4 -22" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+const propPeach=()=>`<g><circle cx="0" cy="-8" r="13" fill="#f6a8b8"/><path d="M 0 -21 Q 3 -8 0 5" stroke="#e2708a" stroke-width="2" fill="none"/><path d="M 2 -20 Q 12 -28 18 -20 Q 10 -15 2 -20 Z" fill="#4e9d7c"/><circle cx="-5" cy="-12" r="3" fill="#fbc9d6"/></g>`;
+const propFan=()=>`<g transform="rotate(10)"><line x1="0" y1="0" x2="0" y2="22" stroke="#8a5a3b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-16" r="17" fill="#f6ead2" stroke="#e8a33d" stroke-width="2.5"/><circle cx="-4" cy="-18" r="4" fill="#e2453c"/><circle cx="5" cy="-12" r="3" fill="#f4a7b9"/></g>`;
+const propBroom=()=>`<g class="sweep"><line x1="0" y1="-46" x2="0" y2="24" stroke="#8a5a3b" stroke-width="5" stroke-linecap="round"/><path d="M -11 24 L 11 24 L 17 52 L -17 52 Z" fill="#d9b46a" stroke="#b9944a" stroke-width="1.5"/><line x1="-8" y1="28" x2="-11" y2="48" stroke="#b9944a" stroke-width="1.5"/><line x1="0" y1="28" x2="0" y2="48" stroke="#b9944a" stroke-width="1.5"/><line x1="8" y1="28" x2="11" y2="48" stroke="#b9944a" stroke-width="1.5"/></g>`;
+const propBooks=()=>`<g><rect x="-20" y="-8" width="40" height="9" rx="2" fill="#33628f"/><rect x="-17" y="-17" width="34" height="9" rx="2" fill="#4e9d7c"/><rect x="-19" y="-26" width="38" height="9" rx="2" fill="#c2557a"/><line x1="-14" y1="-21.5" x2="12" y2="-21.5" stroke="#fff8ec" stroke-width="1.5"/></g>`;
+const cloudP=(x,y,s,op)=>`<g transform="translate(${x},${y}) scale(${s})" opacity="${op||0.85}"><g class="drift" style="animation-delay:-${(x%7)}s"><path d="M -44 0 Q -46 -18 -26 -19 Q -22 -34 -2 -32 Q 16 -36 22 -20 Q 42 -20 42 -2 Q 42 4 34 4 L -36 4 Q -44 4 -44 0 Z" fill="#ffffff"/><path d="M -18 -8 Q -12 -16 -2 -12" stroke="#e8e0cc" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`;
+const lanternP=(x,y,s,c,ch)=>`<g transform="translate(${x},${y}) scale(${s})"><g class="sway" style="animation-delay:-${(x%5)}s"><line x1="0" y1="-30" x2="0" y2="-4" stroke="#8a5a3b" stroke-width="3"/><ellipse class="glow" cx="0" cy="20" rx="30" ry="32" fill="#ffd98a"/><rect x="-12" y="-6" width="24" height="7" rx="3" fill="#e8a33d"/><ellipse cx="0" cy="20" rx="21" ry="24" fill="${c}" stroke="#8a2a20" stroke-width="2"/><path d="M -10 0 Q -13 20 -10 40 M 0 -3 L 0 43 M 10 0 Q 13 20 10 40" stroke="#8a2a20" stroke-width="1.6" fill="none" opacity=".55"/>${ch?`<text class="sign" x="0" y="28" font-size="20" fill="#ffd98a" text-anchor="middle">${ch}</text>`:''}<rect x="-10" y="42" width="20" height="6" rx="3" fill="#e8a33d"/><line x1="0" y1="48" x2="0" y2="62" stroke="#d94f3d" stroke-width="3"/><circle cx="0" cy="65" r="3.5" fill="#d94f3d"/></g></g>`;
+const treeWillow=(x,y,s)=>{let strands='';for(let i=0;i<6;i++){const sx=-52+i*21;strands+=`<path class="sway" style="animation-delay:-${i*0.8}s" d="M ${sx} -128 Q ${sx+6} -80 ${sx-4} -34" stroke="#7fae7a" stroke-width="4" fill="none" stroke-linecap="round"/>`;}return `<g transform="translate(${x},${y}) scale(${s})"><path d="M -8 0 Q -14 -70 -4 -120 Q 0 -132 8 -128 Q 2 -70 10 0 Z" fill="#8a5a3b"/><ellipse cx="0" cy="-140" rx="66" ry="34" fill="#9cc48f"/><ellipse cx="-30" cy="-128" rx="34" ry="20" fill="#8bb97f"/>${strands}</g>`;};
+const treePine=(x,y,s,snow)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M -7 0 Q -10 -60 -2 -108 L 6 -108 Q 4 -60 10 0 Z" fill="#7a4f30"/><path d="M -58 -96 Q 0 -128 58 -96 Q 30 -84 0 -86 Q -30 -84 -58 -96 Z" fill="#3f7d5c"/><path d="M -44 -128 Q 0 -156 44 -128 Q 20 -118 0 -119 Q -20 -118 -44 -128 Z" fill="#4e9d7c"/><path d="M -28 -156 Q 0 -178 28 -156 Q 12 -148 0 -149 Q -12 -148 -28 -156 Z" fill="#5c9e6f"/>${snow?'<path d="M -44 -128 Q 0 -150 44 -128 Q 20 -136 0 -137 Q -20 -136 -44 -128 Z" fill="#ffffff" opacity=".85"/><path d="M -28 -156 Q 0 -174 28 -156 Q 12 -162 0 -163 Q -12 -162 -28 -156 Z" fill="#ffffff" opacity=".85"/>':''}</g>`;
+const treeGinkgo=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M -7 0 Q -12 -70 -3 -128 L 7 -128 Q 3 -70 10 0 Z" fill="#8a5a3b"/><circle cx="-34" cy="-136" r="30" fill="#e8b23d"/><circle cx="34" cy="-140" r="32" fill="#f0c05a"/><circle cx="0" cy="-166" r="36" fill="#e8b23d"/><circle cx="-6" cy="-128" r="26" fill="#f0c05a"/><circle cx="18" cy="-170" r="10" fill="#f6d488"/></g>`;
+const treePlum=(x,y,s)=>{let bl='';const pts=[[-40,-120],[-16,-150],[14,-136],[36,-158],[0,-176],[-58,-138],[26,-118]];for(let i=0;i<pts.length;i++){bl+=`<g transform="translate(${pts[i][0]},${pts[i][1]})"><g class="twinkle" style="animation-delay:-${i*0.4}s"><circle r="7" fill="#f4a7b9"/><circle r="2.6" fill="#ffd98a"/></g></g>`;}return `<g transform="translate(${x},${y}) scale(${s})"><path d="M -6 0 Q -16 -60 -8 -110 Q -4 -128 6 -140 L 12 -134 Q 2 -110 8 -60 Q 10 -30 12 0 Z" fill="#5a4030"/><path d="M -8 -108 Q -34 -124 -52 -136 M 2 -128 Q 22 -144 34 -156 M -2 -118 Q 14 -126 26 -118" stroke="#5a4030" stroke-width="6" fill="none" stroke-linecap="round"/>${bl}</g>`;};
+const bambooP=(x,y,s)=>{let st='';for(let i=0;i<3;i++){const bx=i*22-22,h=150+i*26;st+=`<g class="swaySoft" style="animation-delay:-${i}s"><rect x="${bx-5}" y="${-h}" width="10" height="${h}" rx="5" fill="#6fae7c"/><line x1="${bx-5}" y1="${-h*0.35}" x2="${bx+5}" y2="${-h*0.35}" stroke="#4e8d5c" stroke-width="2.5"/><line x1="${bx-5}" y1="${-h*0.7}" x2="${bx+5}" y2="${-h*0.7}" stroke="#4e8d5c" stroke-width="2.5"/><path d="M ${bx} ${-h} Q ${bx+22} ${-h-8} ${bx+34} ${-h+2} Q ${bx+18} ${-h+8} ${bx} ${-h} Z" fill="#7fae7a"/><path d="M ${bx} ${-h+14} Q ${bx-20} ${-h+6} ${bx-30} ${-h+16} Q ${bx-14} ${-h+22} ${bx} ${-h+14} Z" fill="#8bb97f"/></g>`;}return `<g transform="translate(${x},${y}) scale(${s})">${st}</g>`;};
+const gateP=(x,y,w,h,roofC,colC,plaque,deco,decoC)=>{const hw=w/2,ry=-h;let tiles='';for(let i=1;i<6;i++){const tx=-hw+i*(w/6);tiles+=`<line x1="${tx}" y1="${ry+8}" x2="${tx}" y2="${ry+24}" stroke="#2e2622" stroke-width="2" opacity=".3"/>`;}return `<g transform="translate(${x},${y})"><rect x="${-hw}" y="${-h*0.62}" width="22" height="${h*0.62}" fill="${colC}" stroke="#2e2622" stroke-width="1.5" opacity=".95"/><rect x="${hw-22}" y="${-h*0.62}" width="22" height="${h*0.62}" fill="${colC}" stroke="#2e2622" stroke-width="1.5" opacity=".95"/><rect x="${-hw-6}" y="${-h*0.66}" width="${w+12}" height="14" rx="4" fill="#5a4030"/><rect x="${-w*0.2}" y="${-h*0.58}" width="${w*0.4}" height="${h*0.58}" rx="4" fill="#4a362c"/>${deco?`<circle cx="0" cy="${-h*0.3}" r="${w*0.09}" fill="${decoC||'#e8a33d'}"/><text class="sign" x="0" y="${-h*0.3+w*0.035}" font-size="${w*0.1}" fill="#c23b2e" text-anchor="middle">${deco}</text>`:''}<path d="M ${-hw-34} ${ry+28} Q ${-hw-4} ${ry+4} 0 ${ry} Q ${hw+4} ${ry+4} ${hw+34} ${ry+28} L ${hw+16} ${ry+32} Q 0 ${ry+14} ${-hw-16} ${ry+32} Z" fill="${roofC}"/><rect x="${-hw+16}" y="${ry-7}" width="${w-32}" height="10" rx="5" fill="#2e2622"/>${tiles}${plaque?`<rect x="-80" y="${ry+44}" width="160" height="46" rx="6" fill="#2e2622" stroke="#e8a33d" stroke-width="3"/><text class="sign" x="0" y="${ry+77}" font-size="28" fill="#ffd98a" text-anchor="middle">${plaque}</text>`:''}<rect x="${-hw-14}" y="0" width="${w+28}" height="12" rx="4" fill="#b9b0a0"/><rect x="${-hw-26}" y="12" width="${w+52}" height="10" rx="4" fill="#c9c0b0"/></g>`;};
+const coupletP=(x,y,text)=>{const n=text.length,h=n*34+22;let ts='';for(let i=0;i<n;i++){ts+=`<text class="sign" x="0" y="${34+i*34}" font-size="24" fill="#ffd98a" text-anchor="middle">${text[i]}</text>`;}return `<g transform="translate(${x},${y})"><rect x="-19" y="0" width="38" height="${h}" rx="5" fill="#c23b2e" stroke="#8a2a20" stroke-width="2"/>${ts}</g>`;};
+const scrollBannerP=(x,y,char,small)=>`<g transform="translate(${x},${y})"><rect x="-44" y="-8" width="88" height="12" rx="6" fill="#8a5a3b"/><rect x="-36" y="4" width="72" height="${small?150:176}" fill="#fbf2dc" stroke="#d8c5a0" stroke-width="2"/><rect x="-44" y="${small?154:180}" width="88" height="12" rx="6" fill="#8a5a3b"/><text class="sign" x="0" y="92" font-size="64" fill="#c23b2e" text-anchor="middle">${char}</text>${small?`<text class="tiny" x="0" y="130" font-size="16" fill="#5a4c40" text-anchor="middle">${small}</text>`:''}<rect x="-12" y="${small?136:118}" width="24" height="24" rx="4" fill="#d94f3d"/><text class="tiny" x="0" y="${small?154:136}" font-size="14" fill="#fff8ec" text-anchor="middle">禮</text></g>`;
+const screenP=(x,y,w,h)=>{const pw=w/3;let ps='';for(let i=0;i<3;i++){const px=-w/2+i*pw;ps+=`<rect x="${px}" y="${-h}" width="${pw-6}" height="${h}" rx="4" fill="#f6ead2" stroke="#8a5a3b" stroke-width="3"/><path d="M ${px+8} ${-h*0.3} Q ${px+pw*0.3} ${-h*0.62} ${px+pw*0.5} ${-h*0.34} Q ${px+pw*0.7} ${-h*0.56} ${px+pw-14} ${-h*0.3} L ${px+pw-14} ${-h*0.22} L ${px+8} ${-h*0.22} Z" fill="#7f9fb2" opacity=".55"/><circle cx="${px+pw*0.68}" cy="${-h*0.72}" r="9" fill="#e8a33d" opacity=".7"/>`;}return `<g transform="translate(${x},${y})">${ps}<rect x="${-w/2-4}" y="0" width="${w+2}" height="8" rx="4" fill="#8a5a3b"/></g>`;};
+const deskP=(x,y,w)=>`<g transform="translate(${x},${y})"><rect x="${-w/2}" y="-44" width="${w}" height="14" rx="6" fill="#9c6b45" stroke="#7a4f30" stroke-width="2"/><rect x="${-w/2+10}" y="-30" width="12" height="30" rx="3" fill="#7a4f30"/><rect x="${w/2-22}" y="-30" width="12" height="30" rx="3" fill="#7a4f30"/><rect x="${-w/2+16}" y="-30" width="${w-32}" height="8" rx="3" fill="#8a5a3b"/></g>`;
+const stoneTableP=(x,y,w)=>`<g transform="translate(${x},${y})"><rect x="${-w/2}" y="-38" width="${w}" height="12" rx="6" fill="#b9b0a0" stroke="#8f867a" stroke-width="2"/><rect x="-14" y="-26" width="28" height="26" rx="4" fill="#a9a090"/></g>`;
+const teaP=(x,y)=>`<g transform="translate(${x},${y})"><circle cx="0" cy="-12" r="13" fill="#b0714f"/><path d="M 12 -16 Q 24 -18 26 -26 L 22 -28 Q 18 -20 10 -20 Z" fill="#b0714f"/><path d="M -12 -18 Q -22 -24 -14 -30" stroke="#b0714f" stroke-width="4" fill="none"/><rect x="-5" y="-27" width="10" height="5" rx="2.5" fill="#8a5a3b"/><circle cx="0" cy="-28" r="3" fill="#8a5a3b"/><path d="M 24 -4 Q 24 4 32 4 Q 40 4 40 -4 Z" fill="#f2f6f4" stroke="#33628f" stroke-width="2"/><path d="M -34 -4 Q -34 4 -26 4 Q -18 4 -18 -4 Z" fill="#f2f6f4" stroke="#33628f" stroke-width="2"/><path class="steam" d="M 0 -34 Q -4 -42 0 -50" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/><path class="steam" style="animation-delay:-1.4s" d="M 6 -34 Q 10 -44 6 -52" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+const incenseP=(x,y)=>`<g transform="translate(${x},${y})"><path d="M -18 -14 Q -18 2 0 2 Q 18 2 18 -14 Z" fill="#8f867a"/><ellipse cx="0" cy="-14" rx="18" ry="5" fill="#a9a090"/><line x1="-6" y1="-16" x2="-6" y2="-30" stroke="#c98a2b" stroke-width="2"/><line x1="6" y1="-16" x2="6" y2="-32" stroke="#c98a2b" stroke-width="2"/><path class="smoke" d="M -6 -32 Q -12 -46 -6 -60 Q 0 -72 -6 -84" stroke="#cfd8d3" stroke-width="3" fill="none" stroke-linecap="round"/><path class="smoke" style="animation-delay:-2s" d="M 6 -34 Q 12 -50 6 -66 Q 0 -78 6 -92" stroke="#cfd8d3" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+const drumP=(x,y)=>`<g transform="translate(${x},${y})"><path d="M -22 -12 L -32 8 M 22 -12 L 32 8" stroke="#7a4f30" stroke-width="6" stroke-linecap="round"/><rect x="-30" y="-58" width="60" height="46" rx="12" fill="#c23b2e" stroke="#8a2a20" stroke-width="2.5"/><ellipse cx="0" cy="-58" rx="30" ry="9" fill="#f6ead2" stroke="#8a2a20" stroke-width="2.5"/><circle cx="-22" cy="-36" r="2.5" fill="#ffd98a"/><circle cx="0" cy="-32" r="2.5" fill="#ffd98a"/><circle cx="22" cy="-36" r="2.5" fill="#ffd98a"/></g>`;
+const pondP=(x,y,rx,ry)=>`<g transform="translate(${x},${y})"><ellipse rx="${rx}" ry="${ry}" fill="#7fb3c9" opacity=".85" stroke="#5f93a9" stroke-width="2.5"/><path d="M ${-rx*0.5} ${-ry*0.2} Q ${-rx*0.2} ${-ry*0.5} ${rx*0.1} ${-ry*0.2}" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6"/><g class="swim"><path d="M -18 0 Q 0 -9 18 0 Q 0 9 -18 0 Z" fill="#e2453c"/><path d="M 18 0 L 29 -7 L 29 7 Z" fill="#e2453c" opacity=".8"/><circle cx="-10" cy="-2" r="2" fill="#2e2622"/></g><g class="swim" style="animation-delay:-5s"><path d="M -14 ${ry*0.4} Q 0 ${ry*0.4-7} 14 ${ry*0.4} Q 0 ${ry*0.4+7} -14 ${ry*0.4} Z" fill="#f6ead2"/><path d="M 14 ${ry*0.4} L 23 ${ry*0.4-6} L 23 ${ry*0.4+6} Z" fill="#f6ead2" opacity=".85"/><circle cx="-8" cy="${ry*0.4-1.5}" r="1.8" fill="#2e2622"/></g></g>`;
+const craneP=(x,y,s,flip)=>`<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})"><g class="bob" style="animation-duration:4.4s"><path d="M -8 -28 L -8 0 M 8 -28 L 8 0" stroke="#5a4c40" stroke-width="3"/><ellipse cx="0" cy="-40" rx="26" ry="16" fill="#fdfdf8"/><path d="M -24 -44 Q -36 -52 -32 -62" stroke="#2e2622" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M 18 -46 Q 34 -60 30 -78 Q 28 -88 36 -92" stroke="#fdfdf8" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="37" cy="-93" r="7" fill="#fdfdf8"/><circle cx="37" cy="-100" r="3.5" fill="#d94f3d"/><path d="M 43 -94 L 57 -90 L 43 -88 Z" fill="#e8a33d"/><circle cx="39.5" cy="-94" r="1.6" fill="#2e2622"/><path d="M -18 -46 Q 0 -58 16 -46" stroke="#d8d4c6" stroke-width="4" fill="none"/></g></g>`;
+const catP=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="-14" rx="26" ry="15" fill="${c}"/><path class="wag" d="M 24 -16 Q 38 -20 36 -34" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-26" r="12" fill="${c}"/><path d="M -29 -33 L -27 -44 L -19 -36 Z" fill="${c}"/><path d="M -15 -36 L -11 -44 L -6 -35 Z" fill="${c}"/><path d="M -26 -26 Q -23 -23 -20 -26 M -16 -26 Q -13 -23 -10 -26" stroke="#2e2622" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M -2 -20 Q 2 -16 6 -20 M 8 -24 Q 12 -20 16 -24" stroke="#2e2622" stroke-width="1.4" fill="none" opacity=".3"/></g>`;
+const butterflyP=(x,y)=>`<g transform="translate(${x},${y})"><g class="flutter"><ellipse cx="-8" cy="-2" rx="8" ry="11" fill="#f4a7b9" transform="rotate(-22)"/><ellipse cx="8" cy="-2" rx="8" ry="11" fill="#fbc9d6" transform="rotate(22)"/><rect x="-1.6" y="-9" width="3.2" height="17" rx="1.6" fill="#5a4c40"/><path d="M -1 -9 Q -5 -15 -8 -16 M 1 -9 Q 5 -15 8 -16" stroke="#5a4c40" stroke-width="1.4" fill="none"/></g></g>`;
+const kiteP=(x,y)=>`<g transform="translate(${x},${y})"><g class="float"><path d="M 0 -26 L 20 0 L 0 26 L -20 0 Z" fill="#d94f3d" stroke="#8a2a20" stroke-width="2"/><line x1="-20" y1="0" x2="20" y2="0" stroke="#8a2a20" stroke-width="1.6"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#8a2a20" stroke-width="1.6"/><circle cx="0" cy="0" r="5" fill="#ffd98a"/><path d="M 0 26 Q 12 44 0 60 Q -12 76 0 92" stroke="#e8a33d" stroke-width="2.5" fill="none"/><circle cx="2" cy="44" r="3.5" fill="#4e9d7c"/><circle cx="-2" cy="76" r="3.5" fill="#e8a33d"/></g></g>`;
+const starP=(x,y,s,c,d)=>`<g transform="translate(${x},${y})"><path class="twinkle" style="animation-delay:-${d||0}s" d="M 0 ${-s} L ${s*0.28} ${-s*0.28} L ${s} 0 L ${s*0.28} ${s*0.28} L 0 ${s} L ${-s*0.28} ${s*0.28} L ${-s} 0 L ${-s*0.28} ${-s*0.28} Z" fill="${c}"/></g>`;
+const heartP=(x,y,s,d)=>`<g transform="translate(${x},${y}) scale(${s})"><path class="twinkle" style="animation-delay:-${d||0}s" d="M 0 4 Q -8 -4 -4 -9 Q 0 -12 0 -6 Q 0 -12 4 -9 Q 8 -4 0 4 Z" fill="#f4a7b9"/></g>`;
+const vaseBrokenP=(x,y)=>`<g transform="translate(${x},${y})"><path d="M -16 0 L -6 -20 L 3 -3 Z" fill="#eef3f2" stroke="#33628f" stroke-width="2"/><path d="M 6 0 L 15 -15 L 22 0 Z" fill="#eef3f2" stroke="#33628f" stroke-width="2"/><path d="M -2 -2 L 4 -8 L 8 -1 Z" fill="#dbe7ea" stroke="#33628f" stroke-width="1.5"/><circle cx="-22" cy="2" r="2" fill="#33628f" opacity=".5"/><circle cx="26" cy="3" r="2" fill="#33628f" opacity=".5"/></g>`;
+const ballP=(x,y,r)=>`<g transform="translate(${x},${y})"><circle r="${r}" fill="#c98a4b" stroke="#8a5a3b" stroke-width="2"/><path d="M ${-r} 0 Q 0 ${-r*0.6} ${r} 0 M ${-r*0.7} ${-r*0.7} Q 0 0 ${-r*0.7} ${r*0.7}" stroke="#8a5a3b" stroke-width="1.6" fill="none"/></g>`;
+const crackersP=(x,y)=>{let cs='';for(let i=0;i<7;i++){cs+=`<rect class="twinkle" style="animation-delay:-${i*0.3}s" x="${(i%2?4:-12)}" y="${i*16}" width="10" height="13" rx="3" fill="#d94f3d" stroke="#8a2a20" stroke-width="1.4"/>`;}return `<g transform="translate(${x},${y})"><line x1="0" y1="-14" x2="0" y2="118" stroke="#8a5a3b" stroke-width="2.5"/><circle cx="0" cy="-16" r="5" fill="#e8a33d"/>${cs}${starP(16,124,7,'#ffd98a',0.4)}${starP(-14,132,5,'#ff9a6e',1.1)}</g>`;};
+const mugwortP=(x,y)=>`<g transform="translate(${x},${y})"><path d="M -20 -26 L 20 -26 L 14 0 L -14 0 Z" fill="#b0714f" stroke="#8a5a3b" stroke-width="2"/><rect x="-23" y="-31" width="46" height="8" rx="4" fill="#8a5a3b"/><g class="swaySoft"><ellipse cx="-12" cy="-48" rx="7" ry="16" fill="#b9c9a8" transform="rotate(-24 -12 -48)"/><ellipse cx="0" cy="-56" rx="7" ry="18" fill="#c9d6b8"/><ellipse cx="12" cy="-48" rx="7" ry="16" fill="#b9c9a8" transform="rotate(24 12 -48)"/><ellipse cx="-4" cy="-44" rx="6" ry="13" fill="#a8bb96" transform="rotate(-8 -4 -44)"/></g></g>`;
+const windowP=(x,y,r)=>`<g transform="translate(${x},${y})"><circle r="${r}" fill="#cfe4ef" stroke="#8a5a3b" stroke-width="7"/><path d="M ${-r*0.7} ${r*0.3} Q ${-r*0.2} ${-r*0.3} ${r*0.1} ${r*0.24} Q ${r*0.4} ${-r*0.1} ${r*0.7} ${r*0.3} L ${r*0.7} ${r*0.55} L ${-r*0.7} ${r*0.55} Z" fill="#7f9fb2" opacity=".7"/><circle cx="${r*0.34}" cy="${-r*0.4}" r="${r*0.16}" fill="#ffd98a"/><line x1="${-r}" y1="0" x2="${r}" y2="0" stroke="#8a5a3b" stroke-width="3.5"/><line x1="0" y1="${-r}" x2="0" y2="${r}" stroke="#8a5a3b" stroke-width="3.5"/></g>`;
+const paperP=(x,y,w)=>`<g transform="translate(${x},${y})"><rect x="${-w/2}" y="-14" width="${w}" height="28" rx="3" fill="#fdf8ea" stroke="#d8c5a0" stroke-width="1.5"/><line x1="${-w/2+8}" y1="-6" x2="${w/2-26}" y2="-6" stroke="#8f867a" stroke-width="2"/><line x1="${-w/2+8}" y1="1" x2="${w/2-34}" y2="1" stroke="#8f867a" stroke-width="2"/><line x1="${-w/2+8}" y1="8" x2="${w/2-44}" y2="8" stroke="#8f867a" stroke-width="2"/><rect class="sealmark" x="${w/2-24}" y="-2" width="14" height="14" rx="2" fill="#d94f3d" opacity="0"/></g>`;
+const grassP=(x,y,c)=>`<g transform="translate(${x},${y})" stroke="${c||'#8bb97f'}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M 0 0 Q -2 -10 -6 -14"/><path d="M 5 0 Q 6 -12 4 -18"/><path d="M 10 0 Q 13 -8 17 -12"/></g>`;
+const stoneP=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse rx="22" ry="13" fill="#b9b0a0"/><ellipse cx="-6" cy="-4" rx="10" ry="5" fill="#c9c0b0"/></g>`;
+const birdsP=(x,y)=>`<g transform="translate(${x},${y})" stroke="#5a4c40" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"><path d="M 0 0 Q 5 -6 10 0 Q 15 -6 20 0"/><path d="M 34 -14 Q 38 -19 42 -14 Q 46 -19 50 -14"/></g>`;
+/* ---- scenes ---- */
+const SCENES=[
+function(p){return{far:kiteP(300,150)+birdsP(760,120)+cloudP(180,110,1,0.9)+cloudP(880,90,0.8,0.8),mid:treeWillow(150,656,1.15)+treePlum(1130,656,0.7)+gateP(950,656,240,210,'#4a3a32','#b0563c','學','',''),front:person({x:790,y:662,s:1.02,style:'elder',beard:true,robe:'#5c9e6f',trim:'#f6ead2',arm:'wave',prop:propScroll(58),talk:'讀書要專心，眼睛看這裡。',name:'塾師爺爺',bd:1.2,dl:0.6})+person({x:430,y:662,s:0.92,style:'child',robe:'#4e9d7c',trim:'#ffd98a',arm:'reach',prop:propBrush(),talk:'學而時習之，不亦說乎！',name:'小學童',bd:0.4,dl:1.1})+deskP(430,668,210)+paperP(408,622,120)+`<g transform="translate(505,624)"><ellipse rx="16" ry="6" fill="#3a3230"/><ellipse cx="0" cy="-2" rx="10" ry="3.5" fill="#2e2622"/></g>`+person({x:645,y:664,s:0.82,style:'child',robe:'#e8a33d',trim:'#fff8ec',arm:'wave',prop:propSlips(),talk:'今天的功課是《詩經》～',name:'小同窗',bd:2.1,dl:2})+propBooks().replace('<g>','<g transform="translate(320,660)">')+butterflyP(520,430)+catP(1035,668,0.9,'#e8a33d')+grassP(250,668)+grassP(760,672)+stoneP(560,676,0.8)};},
+function(p){return{far:birdsP(820,130)+cloudP(240,100,1,0.9)+cloudP(940,140,0.85,0.8),mid:coupletP(160,270,'冠禮三加')+`<g transform="translate(600,656)"><rect x="-230" y="-34" width="460" height="16" rx="6" fill="#b9b0a0"/><rect x="-200" y="-18" width="400" height="18" rx="6" fill="#c9c0b0"/><rect x="-170" y="-40" width="340" height="10" rx="5" fill="#c23b2e"/></g>`+`<g transform="translate(360,656)"><line x1="0" y1="0" x2="0" y2="-210" stroke="#8a5a3b" stroke-width="6"/></g>`+lanternP(360,455,1,'#e2453c','冠')+`<g transform="translate(840,656)"><line x1="0" y1="0" x2="0" y2="-210" stroke="#8a5a3b" stroke-width="6"/></g>`+lanternP(840,455,1,'#e2453c','禮')+stoneTableP(985,650,120)+incenseP(985,612),front:person({x:470,y:622,s:1.05,style:'bun',hair:'#6a625c',beard:true,robe:'#8a5f75',trim:'#f6ead2',arm:'reach',prop:propHat(),talk:'三加彌尊，成人之道也。',name:'父親',bd:1.7,dl:1.4})+person({x:640,y:622,s:1,style:'teen',robe:'#33628f',trim:'#e8a33d',talk:'今日加冠，我是大人了！',name:'加冠青年',bd:0.8,dl:0.3})+deskP(330,664,130)+`<g transform="translate(330,626)"><path d="M -10 0 L 10 0 L 7 -22 L -7 -22 Z" fill="#8f7a4a"/><ellipse cx="0" cy="-22" rx="9" ry="3.5" fill="#a5854f"/><line x1="-6" y1="0" x2="-8" y2="8" stroke="#8f7a4a" stroke-width="3"/><line x1="6" y1="0" x2="8" y2="8" stroke="#8f7a4a" stroke-width="3"/></g>`+person({x:880,y:664,s:0.78,style:'child',robe:'#4e9d7c',trim:'#ffd98a',arm:'wave',talk:'恭喜恭喜！長大囉～',name:'觀禮小童',bd:2.4,dl:2.2})+grassP(280,670,'#c9a67e')+grassP(1090,672,'#c9a67e')+starP(500,340,8,'#ffd98a',0.5)+starP(660,300,6,'#f4a7b9',1.3)};},
+function(p){return{far:birdsP(300,120)+birdsP(880,100)+cloudP(160,120,0.9,0.9)+cloudP(1000,90,0.8,0.85),mid:gateP(600,656,430,265,'#5a4030','#b0563c','','囍','#e8a33d')+coupletP(345,380,'百年好合')+coupletP(855,380,'五世其昌')+lanternP(430,430,1.05,'#e2453c','囍')+lanternP(770,430,1.05,'#e2453c','囍')+treePlum(1080,656,0.95)+crackersP(255,470),front:person({x:520,y:664,s:1,style:'guan',robe:'#33628f',trim:'#e8a33d',rosette:true,talk:'三十而立，成家立業！',name:'新郎',bd:0.5,dl:0.2})+person({x:672,y:664,s:0.95,style:'lady',robe:'#d94f3d',trim:'#ffd98a',arm:'reach',prop:propFan(),talk:'執子之手，與子偕老。',name:'新娘',bd:1.9,dl:1.2})+person({x:888,y:666,s:0.72,style:'child',robe:'#e8a33d',trim:'#fff8ec',arm:'wave',talk:'撒花撒花～好熱鬧！',name:'花童',bd:2.8,dl:2.4})+heartP(596,420,1.6,0.3)+heartP(628,392,1.2,1.2)+starP(300,320,8,'#ffd98a',0.8)+starP(950,350,7,'#ff9a6e',1.6)+grassP(180,670,'#c9a67e')+stoneP(1010,676,0.9)};},
+function(p){return{far:cloudP(220,100,1,0.95)+cloudP(950,130,0.9,0.9)+birdsP(700,110),mid:bambooP(120,656,1)+bambooP(1090,656,0.9)+gateP(600,656,520,340,'#3a3230','#a04a34','勤政愛民','','')+`<g transform="translate(215,430)"><g class="swaySoft"><line x1="0" y1="0" x2="0" y2="-120" stroke="#8a5a3b" stroke-width="5"/><path d="M 3 -118 L 74 -104 L 74 -34 L 3 -48 Z" fill="#33628f" stroke="#24466b" stroke-width="2"/><text class="sign" x="38" y="-66" font-size="34" fill="#ffd98a" text-anchor="middle">仕</text></g></g>`+`<g transform="translate(985,430)"><g class="swaySoft" style="animation-delay:-2s"><line x1="0" y1="0" x2="0" y2="-120" stroke="#8a5a3b" stroke-width="5"/><path d="M -3 -118 L -74 -104 L -74 -34 L -3 -48 Z" fill="#33628f" stroke="#24466b" stroke-width="2"/><text class="sign" x="-38" y="-66" font-size="34" fill="#ffd98a" text-anchor="middle">勤</text></g></g>`,front:person({x:600,y:664,s:1.08,style:'official',robe:'#33628f',trim:'#e8a33d',arm:'reach',prop:propTablet(),talk:'四十不惑，出仕為民！',name:'壯年官員',bd:0.9,dl:0.4})+person({x:425,y:666,s:0.9,style:'bun',robe:'#4e9d7c',trim:'#f6ead2',arm:'reach',prop:propBooks(),talk:'大人，文書都備好了。',name:'書吏',bd:1.6,dl:1.5})+drumP(815,664)+person({x:900,y:666,s:0.85,style:'bun',robe:'#c98a2b',trim:'#fff8ec',arm:'wave',talk:'擊鼓升堂——',name:'鼓吏',bd:2.5,dl:2.3})+grassP(300,672)+grassP(1040,668)+stoneP(160,678,0.9)};},
+function(p){return{far:cloudP(260,110,0.9,0.85)+cloudP(900,90,1,0.9)+birdsP(500,130),mid:screenP(390,600,380,190)+windowP(985,320,72)+`<g transform="translate(800,656)"><line x1="0" y1="0" x2="0" y2="-250" stroke="#8a5a3b" stroke-width="5"/></g>`+lanternP(800,420,0.95,'#e8a33d','政')+mugwortP(150,660)+coupletP(230,270,'服官政'),front:person({x:600,y:664,s:1.05,style:'official',hair:'#8a857e',beard:true,robe:'#a06a2c',trim:'#2e2622',arm:'stamp',prop:propSeal(),talk:'鬢髮雖白，政事要清明。',name:'艾服重臣',bd:1.1,dl:0.5})+deskP(600,668,320)+paperP(660,622,130)+teaP(478,624)+propBooks().replace('<g>','<g transform="translate(745,622)">')+person({x:885,y:666,s:0.85,style:'bun',robe:'#4e9d7c',trim:'#f6ead2',arm:'reach',prop:propScroll(52),talk:'大人，新的文書來了。',name:'侍從',bd:2.2,dl:1.8})+catP(300,670,0.85,'#8f867a')+grassP(1060,670,'#c9a67e')+starP(700,300,6,'#ffd98a',0.7)};},
+function(p){return{far:cloudP(300,100,1,0.9)+cloudP(930,130,0.85,0.85)+birdsP(650,110),mid:treeGinkgo(225,656,1.35)+`<g transform="translate(900,600)"><rect x="-200" y="-52" width="400" height="52" rx="6" fill="#e2d3b0" stroke="#c9b890" stroke-width="2"/><rect x="-206" y="-62" width="412" height="14" rx="6" fill="#8a5a3b"/></g>`+pondP(955,668,125,26),front:person({x:560,y:664,s:1.05,style:'elder',beard:true,robe:'#5f8577',trim:'#e8a33d',arm:'point',propL:propStaff(),talk:'往東邊掃，落葉歸根！',name:'耆年爺爺',bd:0.7,dl:0.3})+person({x:790,y:666,s:0.9,style:'bun',robe:'#4e9d7c',trim:'#f6ead2',arm:'reach',prop:propBroom(),talk:'好嘞，爺爺！馬上掃好。',name:'掃院青年',bd:1.8,dl:1.6})+person({x:330,y:666,s:0.85,style:'teen',robe:'#c98a2b',trim:'#fff8ec',arm:'wave',prop:propBooks(),talk:'書箱我來搬，您歇著！',name:'搬書少年',bd:2.6,dl:2.5})+catP(445,672,0.9,'#e8a33d')+grassP(660,672,'#c9a67e')+stoneP(120,678,0.9)+starP(150,320,7,'#f0c05a',0.9)};},
+function(p){return{far:cloudP(200,110,0.9,0.8)+cloudP(920,90,1,0.85)+birdsP(760,140)+craneP(420,240,0.5,false).replace('class="bob"','class="float"'),mid:treePine(240,656,1.5,false)+stoneTableP(900,648,150)+teaP(900,610)+craneP(1060,660,0.95,true),front:person({x:560,y:664,s:1.05,style:'elder',beardLong:true,robe:'#8a5f75',trim:'#e8a33d',arm:'reach',prop:propScroll(70),talk:'這卷書，今天傳給你了。',name:'傳家爺爺',bd:1.3,dl:0.4})+person({x:715,y:668,s:0.8,style:'child',robe:'#4e9d7c',trim:'#ffd98a',arm:'wave',talk:'爺爺放心，我接住了！',name:'受傳孫兒',bd:2.3,dl:1.9})+catP(425,672,0.85,'#c9b890')+grassP(650,674,'#c9a67e')+grassP(980,668,'#c9a67e')+starP(330,330,7,'#ffd98a',0.6)+heartP(640,430,1.4,1)};},
+function(p){return{far:cloudP(240,100,1,0.9)+cloudP(950,120,0.85,0.85)+birdsP(520,110),mid:scrollBannerP(600,240,'禮','恤幼敬老')+`<g transform="translate(170,656)"><line x1="0" y1="0" x2="0" y2="-220" stroke="#8a5a3b" stroke-width="5"/></g>`+lanternP(170,445,0.95,'#e8a33d','赦')+treePlum(1085,656,0.9)+coupletP(1010,300,'不加刑焉'),front:person({x:295,y:664,s:1,style:'elder',hair:'#e8e6df',beardLong:true,robe:'#5f8577',trim:'#e8a33d',propL:propStaff(),talk:'老老幼幼，禮之本也。',name:'耄耋長者',bd:0.6,dl:0.2})+person({x:600,y:664,s:1.02,style:'official',robe:'#33628f',trim:'#e8a33d',arm:'wave',talk:'悼與耄，雖有罪，不加刑焉。',name:'恤刑官員',bd:1.5,dl:1.3})+person({x:845,y:668,s:0.62,style:'child',robe:'#e8a33d',trim:'#fff8ec',talk:'嗚…球球把花瓶撞倒了…',name:'七歲小悼',bd:2.7,dl:2.1})+vaseBrokenP(915,668)+ballP(960,662,13)+heartP(560,420,1.5,0.4)+heartP(640,390,1.1,1.4)+starP(880,430,6,'#ffd98a',0.8)+grassP(430,672)+stoneP(740,678,0.8)};},
+function(p){return{far:cloudP(220,100,0.95,0.9)+cloudP(930,90,0.9,0.9)+birdsP(680,120),mid:gateP(600,656,560,300,'#4a3a32','#a04a34','','','')+scrollBannerP(470,240,'壽','期頤之壽')+lanternP(370,420,1,'#e2453c','福')+lanternP(830,420,1,'#e2453c','壽')+treePine(115,656,1,true)+treePine(1090,656,0.95,true),front:person({x:600,y:664,s:1.1,style:'elder',hair:'#efece3',beardLong:true,robe:'#d94f3d',trim:'#e8a33d',arm:'reach',prop:propPeach(),talk:'百歲期頤，兒孫滿堂～',name:'百歲人瑞',bd:1,dl:0.3})+person({x:445,y:666,s:0.95,style:'bun',hair:'#8a857e',beard:true,robe:'#33628f',trim:'#f6ead2',arm:'reach',prop:propBowl(),talk:'爹，喝口熱粥，暖暖身子。',name:'奉養長子',bd:1.9,dl:1.4})+person({x:768,y:668,s:0.85,style:'lady',robe:'#4e9d7c',trim:'#ffd98a',arm:'wave',prop:propPeach(),talk:'壽桃來囉！甜甜的～',name:'獻桃孫女',bd:2.6,dl:2.2})+person({x:890,y:670,s:0.6,style:'child',robe:'#e8a33d',trim:'#fff8ec',arm:'wave',talk:'太爺爺抱抱！',name:'曾孫小寶',bd:0.3,dl:2.8})+craneP(205,668,0.8,false)+craneP(1005,670,0.75,true)+heartP(520,420,1.5,0.5)+heartP(680,400,1.2,1.5)+starP(300,330,8,'#ffd98a',0.2)+starP(910,330,7,'#ffd98a',1.1)+grassP(330,674,'#b9c4b0')+stoneP(950,680,0.8)};}
+];
+function defsSVG(U,p){return `<defs><linearGradient id="sky${U}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky1}"/><stop offset="1" stop-color="${p.sky2}"/></linearGradient><linearGradient id="gnd${U}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.g1}"/><stop offset="1" stop-color="${p.g2}"/></linearGradient><radialGradient id="sun${U}"><stop offset="0" stop-color="${p.sun}" stop-opacity=".9"/><stop offset="1" stop-color="${p.sun}" stop-opacity="0"/></radialGradient><linearGradient id="mist${U}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="vig${U}" cx=".5" cy=".46" r=".75"><stop offset=".62" stop-color="#2e2622" stop-opacity="0"/><stop offset="1" stop-color="#2e2622" stop-opacity=".16"/></radialGradient><filter id="grain${U}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.09  0.35 0.35 0.35 0 -0.28"/></filter></defs>`;}
+function farCommon(U,p,sunX,sunY){return `<rect width="1200" height="720" fill="url(#sky${U})"/><circle cx="${sunX}" cy="${sunY}" r="95" fill="url(#sun${U})"/><circle cx="${sunX}" cy="${sunY}" r="36" fill="${p.sun}"/><path d="M 0 470 Q 130 380 260 452 Q 360 396 470 448 Q 600 372 730 446 Q 850 392 960 450 Q 1080 402 1200 452 L 1200 560 L 0 560 Z" fill="${p.far1}" opacity=".55"/><path d="M 0 520 Q 160 452 330 508 Q 480 452 640 506 Q 800 448 950 506 Q 1080 462 1200 504 L 1200 620 L 0 620 Z" fill="${p.far2}" opacity=".7"/><rect x="0" y="470" width="1200" height="100" fill="url(#mist${U})"/>`;}
+function groundCommon(U,p){let dots='';for(let i=0;i<14;i++){const dx=45+i*86,dy=668+((i*37)%40);dots+=`<circle cx="${dx}" cy="${dy}" r="2.4" fill="#2e2622" opacity=".08"/>`;}return `<path d="M 0 648 Q 180 626 400 642 Q 620 656 840 640 Q 1030 628 1200 646 L 1200 720 L 0 720 Z" fill="url(#gnd${U})"/>${dots}`;}
+function titleSVG(c){let chars='';const n=c.num;for(let i=0;i<n.length;i++){chars+=`<text class="sign" x="1128" y="${118+i*54}" font-size="46" fill="#2e2622" opacity=".82" text-anchor="middle">${n[i]}</text>`;}const sy=118+n.length*54+6;let sub='';const st=c.sub;for(let i=0;i<st.length;i++){sub+=`<text class="tiny" x="1128" y="${sy+86+i*26}" font-size="19" fill="#5a4c40" text-anchor="middle">${st[i]}</text>`;}let src='';const sr='禮記·曲禮上';for(let i=0;i<sr.length;i++){src+=`<text class="tiny" x="52" y="${112+i*26}" font-size="17" fill="#5a4c40" opacity=".6" text-anchor="middle">${sr[i]}</text>`;}return `<g>${chars}<rect x="1100" y="${sy}" width="56" height="56" rx="9" fill="#d94f3d"/><text class="sign" x="1128" y="${sy+41}" font-size="36" fill="#fff8ec" text-anchor="middle">${c.seal}</text>${sub}${src}<rect x="40" y="72" width="24" height="24" rx="4" fill="#d94f3d" opacity=".85"/><text class="tiny" x="52" y="90" font-size="14" fill="#fff8ec" text-anchor="middle">禮</text></g>`;}
+function starsSVG(){let s='';const pts=[[140,80],[320,150],[520,60],[700,130],[880,70],[1040,160],[220,230],[620,200],[980,250],[440,110],[1120,90],[80,180]];for(let i=0;i<pts.length;i++){s+=starP(pts[i][0],pts[i][1],4.5,'#ffe9b8',i*0.35);}return `<g class="stars">${s}<circle cx="1010" cy="120" r="30" fill="#fff6dc"/></g>`;}
+function buildSceneSVG(i,uid){const c=CH[i],p=c.pal,U='-'+uid;const ex=SCENES[i](p);const sunPos=[[950,140],[260,160],[600,120],[600,110],[900,150],[880,180],[600,210],[300,150],[900,140]][i];return `<style>${SCENE_CSS}</style>${defsSVG(U,p)}<g class="plx" data-depth="0.16"><g class="enter" style="--d:.02s">${farCommon(U,p,sunPos[0],sunPos[1])}${ex.far}</g></g><g class="plx" data-depth="0.42"><g class="enter" style="--d:.14s">${ex.mid}</g></g><g class="plx" data-depth="0.8"><g class="enter" style="--d:.26s">${groundCommon(U,p)}${ex.front}</g></g><g class="plx" data-depth="0.3"><g class="enter" style="--d:.4s">${titleSVG(c)}</g></g><rect class="nightveil" width="1200" height="720" fill="#1d2a44" style="mix-blend-mode:multiply"/>${starsSVG()}<rect width="1200" height="720" filter="url(#grain${U})" opacity=".4" pointer-events="none"/><rect width="1200" height="720" fill="url(#vig${U})" pointer-events="none"/><g id="bub-${uid}" class="bubble"></g>`;}
+function buildCoverSVG(){const p=CH[0].pal,U='-cover';const row=[person({x:120,y:560,s:0.55,style:'child',robe:'#4e9d7c',trim:'#ffd98a',arm:'wave',name:'幼',dl:0.1,bd:0.4}),person({x:245,y:560,s:0.64,style:'teen',robe:'#33628f',trim:'#e8a33d',name:'弱',dl:0.5,bd:1.2}),person({x:375,y:560,s:0.7,style:'guan',robe:'#d94f3d',trim:'#ffd98a',rosette:true,name:'壯',dl:0.9,bd:2}),person({x:510,y:560,s:0.73,style:'official',robe:'#33628f',trim:'#e8a33d',arm:'reach',prop:propTablet(),name:'強',dl:1.3,bd:0.8}),person({x:645,y:560,s:0.73,style:'official',hair:'#8a857e',beard:true,robe:'#a06a2c',trim:'#2e2622',name:'艾',dl:1.7,bd:1.6}),person({x:778,y:560,s:0.71,style:'elder',beard:true,robe:'#5f8577',trim:'#e8a33d',arm:'point',propL:propStaff(),name:'耆',dl:2.1,bd:2.4}),person({x:908,y:560,s:0.69,style:'elder',beardLong:true,robe:'#8a5f75',trim:'#e8a33d',name:'老',dl:2.5,bd:0.6}),person({x:1032,y:560,s:0.67,style:'elder',hair:'#e8e6df',beardLong:true,robe:'#d94f3d',trim:'#e8a33d',arm:'reach',prop:propPeach(),name:'期',dl:2.9,bd:1.4}),person({x:1128,y:562,s:0.42,style:'child',robe:'#e8a33d',trim:'#fff8ec',arm:'wave',name:'悼',dl:0.3,bd:2.8})];return `<style>${SCENE_CSS}</style>${defsSVG(U,p)}<rect width="1200" height="620" fill="url(#sky${U})"/><circle cx="965" cy="140" r="110" fill="url(#sun${U})"/><circle cx="965" cy="140" r="58" fill="#d94f3d" opacity=".88"/><path d="M 0 400 Q 150 310 300 386 Q 430 320 560 380 Q 700 306 840 378 Q 960 322 1080 380 Q 1140 356 1200 378 L 1200 500 L 0 500 Z" fill="#a8cdb0" opacity=".5"/><path d="M 0 452 Q 180 392 360 442 Q 540 390 720 440 Q 900 388 1080 440 L 1200 430 L 1200 560 L 0 560 Z" fill="#7fb08f" opacity=".6"/>${cloudP(180,90,1,0.9)}${cloudP(560,130,0.8,0.8)}${cloudP(1060,240,0.7,0.85)}<path d="M 0 552 Q 200 534 420 548 Q 640 560 860 546 Q 1040 536 1200 550 L 1200 620 L 0 620 Z" fill="url(#gnd${U})"/>${row.join('')}${butterflyP(430,300)}${kiteP(150,180)}<rect width="1200" height="620" filter="url(#grain${U})" opacity=".4" pointer-events="none"/>`;}
+/* ================= AUDIO ================= */
+function mulberry32(a){return function(){a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function Music(){this.ctx=null;this.on=true;this.vol=0.65;this.timer=null;this.next=0;this.step=0;this.mel=[];this.tempo=80;this.root=392;this.started=false;}
+Music.prototype.ensure=function(){if(this.ctx){if(this.ctx.state==='suspended'){this.ctx.resume();}return true;}const AC=window.AudioContext||window.webkitAudioContext;if(!AC){return false;}const c=this.ctx=new AC();this.master=c.createGain();this.master.gain.value=this.on?this.vol:0;this.master.connect(c.destination);this.bus=c.createGain();this.bus.gain.value=0.9;this.bus.connect(this.master);this.echoIn=c.createGain();this.echoIn.gain.value=0.4;const d1=c.createDelay(1);d1.delayTime.value=0.23;const d2=c.createDelay(1);d2.delayTime.value=0.31;const fb=c.createGain();fb.gain.value=0.3;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2100;this.echoIn.connect(d1);d1.connect(lp);lp.connect(d2);d2.connect(fb);fb.connect(d1);const wet=c.createGain();wet.gain.value=0.5;lp.connect(wet);wet.connect(this.master);const len=Math.floor(c.sampleRate*0.5);const buf=c.createBuffer(1,len,c.sampleRate);const ch=buf.getChannelData(0);for(let i=0;i<len;i++){ch[i]=Math.random()*2-1;}this.noise=buf;return true;};
+Music.prototype.setMode=function(i){const c=CH[i];this.tempo=c.tempo;this.root=c.root;const rnd=mulberry32(i*1013+77);const pent=[0,2,4,7,9];this.mel=[];let deg=2;for(let s=0;s<32;s++){if(s%8===0||rnd()>0.42){deg=Math.max(0,Math.min(7,deg+Math.floor(rnd()*3)-1));const oct=Math.floor(deg/5),st=pent[deg%5]+oct*12;this.mel.push(st);}else{this.mel.push(null);}}this.mel[30]=(i%2===0)?0:7;};
+Music.prototype.start=function(){if(!this.ensure()){return;}this.started=true;if(this.timer){return;}this.next=this.ctx.currentTime+0.12;this.step=0;const self=this;this.timer=setInterval(function(){self.schedule();},40);};
+Music.prototype.schedule=function(){if(!this.ctx){return;}const spb=60/this.tempo/2;while(this.next<this.ctx.currentTime+0.22){this.playStep(this.step,this.next);this.next+=spb;this.step=(this.step+1)%64;}};
+Music.prototype.playStep=function(s,t){const m=this.mel[s%32];if(m!==null&&m!==undefined){const f=this.root*Math.pow(2,m/12);this.pluck(f,t,0.3,1.15);if(s%8===0){this.pluck(f*2,t+0.03,0.1,0.8);}}if(s%8===0){this.pluck(this.root/2,t,0.2,1.7);}if(s%8===4){this.block(t,0.045);}if(s%16===8){const deg=[0,4,7][Math.floor(s/16)%3];this.flute(this.root*Math.pow(2,deg/12),t,60/this.tempo*1.8);}};
+Music.prototype.pluck=function(f,t,g,dec){if(!this.ctx){return;}dec=dec||1.1;const c=this.ctx;const o1=c.createOscillator();o1.type='triangle';o1.frequency.value=f;const o2=c.createOscillator();o2.type='sine';o2.frequency.value=f*2;const g2=c.createGain();g2.gain.value=0.3;const env=c.createGain();env.gain.setValueAtTime(0.0001,t);env.gain.exponentialRampToValueAtTime(g,t+0.006);env.gain.exponentialRampToValueAtTime(0.0001,t+dec);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;o1.connect(env);o2.connect(g2);g2.connect(env);env.connect(lp);lp.connect(this.bus);lp.connect(this.echoIn);o1.start(t);o2.start(t);o1.stop(t+dec+0.05);o2.stop(t+dec+0.05);};
+Music.prototype.flute=function(f,t,dur){if(!this.ctx){return;}const c=this.ctx;const o=c.createOscillator();o.type='sine';o.frequency.value=f;const vib=c.createOscillator();vib.frequency.value=5;const vg=c.createGain();vg.gain.value=3.5;vib.connect(vg);vg.connect(o.frequency);const env=c.createGain();env.gain.setValueAtTime(0.0001,t);env.gain.linearRampToValueAtTime(0.07,t+0.18);env.gain.setValueAtTime(0.07,t+dur-0.3);env.gain.linearRampToValueAtTime(0.0001,t+dur);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;o.connect(env);env.connect(lp);lp.connect(this.bus);lp.connect(this.echoIn);o.start(t);vib.start(t);o.stop(t+dur+0.05);vib.stop(t+dur+0.05);};
+Music.prototype.block=function(t,g){if(!this.ctx){return;}const c=this.ctx;const src=c.createBufferSource();src.buffer=this.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1700;bp.Q.value=9;const env=c.createGain();env.gain.setValueAtTime(g,t);env.gain.exponentialRampToValueAtTime(0.0001,t+0.07);src.connect(bp);bp.connect(env);env.connect(this.bus);src.start(t);src.stop(t+0.1);};
+Music.prototype.chime=function(big){if(!this.ensure()){return;}const t=this.ctx.currentTime+0.02;const steps=big?[0,4,7,12,16,19]:[0,4,7,12];for(let k=0;k<steps.length;k++){this.pluck(this.root*2*Math.pow(2,steps[k]/12),t+k*0.08,0.22,1.4);}};
+Music.prototype.whoosh=function(){if(!this.ctx){return;}const c=this.ctx;const t=c.currentTime;const src=c.createBufferSource();src.buffer=this.noise;src.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(380,t);lp.frequency.exponentialRampToValueAtTime(1500,t+0.35);const env=c.createGain();env.gain.setValueAtTime(0.0001,t);env.gain.linearRampToValueAtTime(0.09,t+0.16);env.gain.linearRampToValueAtTime(0.0001,t+0.55);src.connect(lp);lp.connect(env);env.connect(this.master);src.start(t);src.stop(t+0.6);};
+Music.prototype.uiNote=function(k){if(!this.ensure()||!this.on){return;}const pent=[0,2,4,7,9];this.pluck(this.root*2*Math.pow(2,pent[Math.abs(k)%5]/12),this.ctx.currentTime+0.01,0.2,0.6);};
+Music.prototype.setVol=function(v){this.vol=v;if(this.ctx){this.master.gain.setTargetAtTime(this.on?v:0,this.ctx.currentTime,0.05);}};
+Music.prototype.setOn=function(b){this.on=b;if(b){this.start();}if(this.ctx){this.master.gain.setTargetAtTime(b?this.vol:0,this.ctx.currentTime,0.08);}};
+/* ================= CANVAS FX ================= */
+function FX(cv){this.cv=cv;this.cx=cv.getContext('2d');this.ps=[];this.rs=[];this.type='petal';this.colors=['#f6c9d4'];this.density=1;this.w=0;this.h=0;this.night=false;}
+FX.prototype.resize=function(){const r=this.cv.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);this.cv.width=Math.max(1,Math.round(r.width*dpr));this.cv.height=Math.max(1,Math.round(r.height*dpr));this.cx.setTransform(dpr,0,0,dpr,0,0);this.w=r.width;this.h=r.height;};
+FX.prototype.setTheme=function(p,night){this.night=night;this.type=night?'firefly':p.fxType;this.colors=p.fx;this.ps=this.ps.filter(function(q){return q.burst;});};
+FX.prototype.target=function(){const base={petal:30,leaf:24,snow:44,spark:26,confetti:28,firefly:20}[this.type]||26;return Math.round(base*this.density);};
+FX.prototype.make=function(anywhere){const t=this.type,c=this.colors[Math.floor(Math.random()*this.colors.length)];const p={type:t,c:c,x:Math.random()*this.w,y:anywhere?Math.random()*this.h:-24,r:0,vx:0,vy:0,rot:Math.random()*6.28,vr:(Math.random()-0.5)*2,ph:Math.random()*6.28,burst:false,life:1};if(t==='petal'){p.r=5+Math.random()*6;p.vy=26+Math.random()*22;p.vx=-8+Math.random()*16;}else if(t==='leaf'){p.r=6+Math.random()*7;p.vy=30+Math.random()*26;p.vx=-14+Math.random()*28;p.vr=(Math.random()-0.5)*3;}else if(t==='snow'){p.r=2+Math.random()*3.6;p.vy=16+Math.random()*20;p.vx=-6+Math.random()*12;}else if(t==='spark'){p.r=1.6+Math.random()*2.6;p.vy=-10-Math.random()*16;p.vx=-6+Math.random()*12;p.y=anywhere?Math.random()*this.h:this.h+20;}else if(t==='confetti'){p.r=4+Math.random()*4;p.vy=40+Math.random()*34;p.vx=-16+Math.random()*32;p.vr=(Math.random()-0.5)*6;}else if(t==='firefly'){p.r=1.8+Math.random()*2;p.vx=-14+Math.random()*28;p.vy=-10+Math.random()*20;p.y=Math.random()*this.h;}return p;};
+FX.prototype.burst=function(x,y,colors,n,power){power=power||1;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(40+Math.random()*130)*power;this.ps.push({type:'burst',c:colors[Math.floor(Math.random()*colors.length)],x:x,y:y,r:2+Math.random()*3.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,rot:0,vr:0,ph:0,burst:true,life:1});}};
+FX.prototype.ripple=function(x,y,c,big){this.rs.push({x:x,y:y,r:big?30:8,v:big?520:230,a:big?0.4:0.5,c:c,lw:big?46:16});};
+FX.prototype.wipe=function(c){this.ripple(this.w/2,this.h*0.45,c,true);this.burst(this.w/2,this.h*0.45,this.colors,Math.round(20*this.density)+6,1.1);};
+FX.prototype.update=function(dt,t){const cx=this.cx;cx.clearRect(0,0,this.w,this.h);const want=this.target();let ambient=0;for(let i=0;i<this.ps.length;i++){if(!this.ps[i].burst){ambient++;}}if(ambient<want&&Math.random()<0.5){this.ps.push(this.make(this.ps.length<want));}for(let i=this.ps.length-1;i>=0;i--){const p=this.ps[i];if(p.burst){p.life-=dt*1.1;p.vy+=170*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<=0){this.ps.splice(i,1);continue;}cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r*p.life,0,6.28);cx.fill();continue;}if(p.type==='firefly'){p.vx+=Math.sin(t*0.7+p.ph)*8*dt;p.vy+=Math.cos(t*0.9+p.ph)*8*dt;p.vx=Math.max(-26,Math.min(26,p.vx));p.vy=Math.max(-20,Math.min(20,p.vy));p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<-20){p.x=this.w+18;}if(p.x>this.w+20){p.x=-18;}if(p.y<-20){p.y=this.h+18;}if(p.y>this.h+20){p.y=-18;}const a=0.35+0.55*(0.5+0.5*Math.sin(t*2.2+p.ph));cx.globalAlpha=a*0.35;cx.fillStyle='#ffe9b8';cx.beginPath();cx.arc(p.x,p.y,p.r*3.2,0,6.28);cx.fill();cx.globalAlpha=a;cx.fillStyle='#fff6dc';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();continue;}p.x+=(p.vx+Math.sin(t*1.3+p.ph)*12)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;if(p.type==='spark'){if(p.y<-24){this.ps.splice(i,1);continue;}const a=0.3+0.6*(0.5+0.5*Math.sin(t*2.6+p.ph));cx.globalAlpha=a*0.3;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r*3,0,6.28);cx.fill();cx.globalAlpha=a;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();continue;}if(p.y>this.h+26||p.x<-40||p.x>this.w+40){this.ps.splice(i,1);continue;}cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=0.85;cx.fillStyle=p.c;if(p.type==='petal'){cx.beginPath();cx.ellipse(0,0,p.r,p.r*0.62,0,0,6.28);cx.fill();cx.globalAlpha=0.4;cx.fillStyle='#ffffff';cx.beginPath();cx.ellipse(-p.r*0.25,-p.r*0.15,p.r*0.4,p.r*0.22,0,0,6.28);cx.fill();}else if(p.type==='leaf'){cx.beginPath();cx.moveTo(0,-p.r);cx.quadraticCurveTo(p.r,0,0,p.r);cx.quadraticCurveTo(-p.r,0,0,-p.r);cx.fill();cx.strokeStyle='rgba(46,38,34,.25)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,-p.r);cx.lineTo(0,p.r);cx.stroke();}else if(p.type==='snow'){cx.globalAlpha=0.9;cx.beginPath();cx.arc(0,0,p.r,0,6.28);cx.fill();}else if(p.type==='confetti'){cx.fillRect(-p.r/2,-p.r*0.75,p.r,p.r*1.5);}cx.restore();}for(let i=this.rs.length-1;i>=0;i--){const r=this.rs[i];r.r+=r.v*dt;r.a-=dt*(r.lw>20?0.55:1.1);if(r.a<=0){this.rs.splice(i,1);continue;}cx.globalAlpha=Math.max(0,r.a);cx.strokeStyle=r.c;cx.lineWidth=Math.max(1,r.lw*r.a*2);cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.28);cx.stroke();}cx.globalAlpha=1;};
+/* ================= UI ================= */
+const $=function(s){return document.querySelector(s);};
+const state={i:0,started:false,playing:true,speed:1,night:false,voice:false,ended:false,prog:0,vernPos:0,vernFull:'',visited:{},modal:null};
+const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stage,fxCv,fx,music,bubbleTimer=null,toastTimer=null,coverEl;
+const ICON={play:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" width="15" height="15"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>',prev:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M17 4 L7 12 L17 20 Z" fill="currentColor"/><rect x="4" y="4" width="3" height="16" rx="1.5" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4 L17 12 L7 20 Z" fill="currentColor"/><rect x="17" y="4" width="3" height="16" rx="1.5" fill="currentColor"/></svg>',dice:'<svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.7" fill="currentColor"/></svg>',reset:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 12 a8 8 0 1 1 2.3 5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 18 L4 12 L10 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',down:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3 L12 15 M6 10 L12 16 L18 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20 L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',moon:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M20 14 A8.5 8.5 0 1 1 10 4 A7 7 0 0 0 20 14 Z" fill="currentColor"/></svg>',voice:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 10 L8 10 L13 5 L13 19 L8 14 L4 14 Z" fill="currentColor"/><path d="M16 9 Q19 12 16 15 M18.5 6.5 Q23 12 18.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');if(toastTimer){clearTimeout(toastTimer);}toastTimer=setTimeout(function(){t.classList.remove('show');},2400);}
+function buildTimeline(){const tr=$('#tlTrack');let h='<div class="tl-line"></div>';for(let i=0;i<CH.length;i++){h+=`<button class="tl-node" data-i="${i}" aria-label="第${ORD[i]}幕 ${CH[i].name}"><span class="nwrap"><svg class="ring" viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="24"/><circle class="ring-fg" cx="30" cy="30" r="24"/></svg><span class="n">${CH[i].num}</span><i class="seal-dot"></i></span><span class="t">${CH[i].name}</span></button>`;}tr.innerHTML=h;tr.addEventListener('click',function(e){const b=e.target.closest('.tl-node');if(!b){return;}go(parseInt(b.dataset.i,10),true);music.uiNote(parseInt(b.dataset.i,10));});let scrubbing=false;tr.addEventListener('pointerdown',function(e){if(e.target.closest('.tl-node')){return;}scrubbing=true;scrub(e);});tr.addEventListener('pointermove',function(e){if(scrubbing){scrub(e);}});window.addEventListener('pointerup',function(){scrubbing=false;});function scrub(e){const r=tr.getBoundingClientRect();const frac=(e.clientX-r.left+tr.scrollLeft)/tr.scrollWidth;const idx=Math.max(0,Math.min(8,Math.floor(frac*9)));if(idx!==state.i){go(idx,true);}}}
+function updateTimeline(){const nodes=document.querySelectorAll('.tl-node');nodes.forEach(function(n,i){n.classList.toggle('active',i===state.i);n.classList.toggle('seen',!!state.visited[i]&&i!==state.i);});const act=document.querySelector('.tl-node.active');if(act&&state.started){act.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}}
+function ringSet(p){const fg=document.querySelector('.tl-node.active .ring-fg');if(fg){const C=150.8;fg.style.strokeDashoffset=String(C*(1-Math.max(0,Math.min(1,p))));}$('#topProgress').style.width=((state.i+p)/9*100).toFixed(2)+'%';}
+function buildGloss(c){const row=$('#glossRow');let h='';for(let i=0;i<c.gloss.length;i++){h+=`<button class="chip" data-g="${i}"><b>${c.gloss[i].w}</b><span>${c.gloss[i].z}</span></button>`;}row.innerHTML=h;}
+function openGloss(idx,anchor){const g=CH[state.i].gloss[idx];const pop=$('#glossPop');pop.innerHTML=`<b>${g.w}</b><i>${g.z}</i><p>${g.m}</p>`;pop.classList.add('show');const r=anchor.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;let left=Math.max(10,Math.min(window.innerWidth-pw-10,r.left+r.width/2-pw/2));let top=r.top-ph-12;if(top<70){top=r.bottom+12;}pop.style.left=left+'px';pop.style.top=top+'px';}
+function closeGloss(){$('#glossPop').classList.remove('show');}
+function speak(c){if(!state.voice||!('speechSynthesis' in window)){return;}try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.classic+'白話解說：'+c.vern);u.lang='zh-TW';u.rate=0.95;u.pitch=1.02;const vs=window.speechSynthesis.getVoices();for(let i=0;i<vs.length;i++){if(/^zh/i.test(vs[i].lang)){u.voice=vs[i];if(/TW|Hant|HK/i.test(vs[i].lang)){break;}}}window.speechSynthesis.speak(u);}catch(err){}}
+function stopSpeak(){if('speechSynthesis' in window){try{window.speechSynthesis.cancel();}catch(err){}}}
+function go(i,user){i=Math.max(0,Math.min(8,i));state.i=i;state.ended=false;state.prog=0;state.visited[i]=true;const c=CH[i];stage.innerHTML=buildSceneSVG(i,'main');document.documentElement.style.setProperty('--accent',c.pal.acc);document.documentElement.style.setProperty('--accent2',c.pal.acc2);$('#chapterPill').innerHTML=`第${ORD[i]}幕 · <b>${c.age}</b> ${c.name}`;$('#classicText').innerHTML=c.html;$('#panelAge').textContent=c.age;$('#panelSeal').textContent=c.seal;buildGloss(c);state.vernFull=c.vern;state.vernPos=reduceMotion?c.vern.length:0;$('#vernText').textContent=reduceMotion?c.vern:'';$('#noteText').textContent=c.note;$('#noteCard').classList.toggle('show',reduceMotion);$('#vernCard').classList.remove('done');const seen=Object.keys(state.visited).length;$('#seenNote').textContent=`已走過 ${seen} / 9 幕人生風景`;fx.setTheme(c.pal,state.night);fx.wipe(c.pal.acc);music.setMode(i);if(state.started){music.whoosh();if(user){music.chime(false);}}updateTimeline();ringSet(0);stopSpeak();if(state.started){speak(c);}closeGloss();}
+function showTalk(el){const talk=el.getAttribute('data-talk');if(!talk){return;}const bub=stage.querySelector('#bub-main');if(!bub){return;}const hx=parseFloat(el.getAttribute('data-hx')),hy=parseFloat(el.getAttribute('data-hy'));const lines=[];let rest=talk;while(rest.length>11){lines.push(rest.slice(0,11));rest=rest.slice(11);}lines.push(rest);let maxLen=0;for(let i=0;i<lines.length;i++){maxLen=Math.max(maxLen,lines[i].length);}const w=maxLen*21+34,h=lines.length*27+22;let bx=Math.max(20,Math.min(1180-w,hx-w/2));let by=Math.max(16,hy-h-26);let ts='';for(let i=0;i<lines.length;i++){ts+=`<text class="tiny" x="${bx+w/2}" y="${by+30+i*27}" font-size="19" fill="#2e2622" text-anchor="middle">${lines[i]}</text>`;}const tailX=Math.max(bx+22,Math.min(bx+w-22,hx));bub.innerHTML=`<g class="bubbleIn"><rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="14" fill="#fffdf5" stroke="#2e2622" stroke-width="2.5"/><path d="M ${tailX-9} ${by+h-1} L ${tailX+9} ${by+h-1} L ${hx} ${hy-4} Z" fill="#fffdf5" stroke="#2e2622" stroke-width="2.5"/><rect x="${tailX-10}" y="${by+h-4}" width="20" height="5" fill="#fffdf5"/>${ts}<circle cx="${bx+16}" cy="${by+15}" r="3.5" fill="#d94f3d"/></g>`;const pulse=el.querySelector('.pulse');if(pulse){pulse.classList.remove('hop');void pulse.getBoundingClientRect();pulse.classList.add('hop');}if(bubbleTimer){clearTimeout(bubbleTimer);}bubbleTimer=setTimeout(function(){bub.innerHTML='';},2800);music.uiNote(Math.floor(hx/140));}
+function downloadSVG(){const clone=stage.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width','1200');clone.setAttribute('height','720');const st=clone.querySelector('style');if(st){st.textContent="@import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/900.css');@import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/700.css');"+st.textContent;}if(state.night){const v=clone.querySelector('.nightveil');if(v){v.style.opacity='0.55';}const s=clone.querySelector('.stars');if(s){s.style.opacity='1';}}const src='<?xml version="1.0" encoding="UTF-8"?>\n'+clone.outerHTML;const blob=new Blob([src],{type:'image/svg+xml;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='人生十年-第'+ORD[state.i]+'幕-'+CH[state.i].name.replace('・','')+'.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);toast('已下載此幕 SVG，動畫一併收藏');music.uiNote(3);}
+function copyFull(){const done=function(){toast('已複製《禮記·曲禮上》全文');};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(FULLTEXT).then(done,function(){fallbackCopy(done);});}else{fallbackCopy(done);}}
+function fallbackCopy(done){const ta=document.createElement('textarea');ta.value=FULLTEXT;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){toast('複製失敗，請手動選取全文');}ta.remove();}
+let ovBuilt=false;
+function buildOverview(){if(ovBuilt){return;}ovBuilt=true;const grid=$('#ovGrid');let h='';const brief=['十歲入學堂，啟蒙學書計。','二十行冠禮，戴上成人帽。','三十成家室，壯盛有擔當。','四十而出仕，堅強任公職。','五十鬢如艾，掌舵服官政。','六十稱耆老，指點使晚輩。','七十稱老，交棒傳子孫。','耄與悼，雖有罪不加刑。','百年曰期頤，兒孫共奉養。'];for(let i=0;i<9;i++){h+=`<button class="ov-card" data-i="${i}"><span class="ov-svg"><svg class="miniSvg" viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">${buildSceneSVG(i,'m'+i)}</svg></span><span class="ov-cap"><b>第${ORD[i]}幕 · ${CH[i].name}</b><i>${CH[i].age}</i><em>${brief[i]}</em></span></button>`;}grid.innerHTML=h;grid.addEventListener('click',function(e){const b=e.target.closest('.ov-card');if(!b){return;}closeModal();go(parseInt(b.dataset.i,10),true);music.uiNote(4);});}
+function buildFulltext(){const cols=$('#ftCols');if(cols.childElementCount>0){return;}const parts=FULLTEXT.split('。').filter(function(s){return s.length>0;});const tags=['十 · 幼','二十 · 弱','三十 · 壯','四十 · 強','五十 · 艾','六十 · 耆','七十 · 老','耄 與 悼','百 · 期'];let h='';for(let i=0;i<parts.length;i++){h+=`<div class="ft-col"><span class="ft-tag">${tags[i]||''}</span><p>${parts[i]}。</p></div>`;}cols.innerHTML=h;let all='';for(let i=0;i<9;i++){all+=CH[i].vern+'\n';}$('#ftVern').textContent=all;}
+function openModal(id){closeGloss();if(id==='ovModal'){buildOverview();}if(id==='ftModal'){buildFulltext();}$('#'+id).classList.add('open');state.modal=id;}
+function closeModal(){if(!state.modal){return;}$('#'+state.modal).classList.remove('open');state.modal=null;}
+function finishStory(){state.ended=true;state.playing=false;syncPlayBtn();$('#ftHead').textContent='卷終 · 期頤圓滿';$('#ftSub').textContent='九幕走畢，人生百年如四季一圈。願你幼有所學、壯有所用、老有所傳。';openModal('ftModal');fx.burst(fx.w/2,fx.h*0.4,['#e8a33d','#d94f3d','#f4a7b9','#ffd98a'],60,1.4);music.chime(true);toast('人生長卷，圓滿走完');}
+function syncPlayBtn(){const b=$('#btnPlay');b.innerHTML=(state.playing?ICON.pause:ICON.play)+'<span>'+(state.playing?'暫停':'播放')+'</span>';b.setAttribute('aria-pressed',state.playing?'true':'false');}
+function syncMusicBtn(){const b=$('#btnMusic');b.classList.toggle('on',music.on);b.innerHTML='<span class="eq"><i></i><i></i><i></i></span><span>'+(music.on?'樂 · 鳴':'樂 · 歇')+'</span>';b.setAttribute('aria-pressed',music.on?'true':'false');}
+function syncVoiceBtn(){const b=$('#btnVoice');b.classList.toggle('on',state.voice);b.innerHTML=ICON.voice+'<span>'+(state.voice?'朗讀 · 開':'朗讀 · 關')+'</span>';}
+function setNight(b){state.night=b;document.body.classList.toggle('night',b);const btn=$('#btnNight');btn.classList.toggle('on',b);btn.innerHTML=ICON.moon+'<span>'+(b?'夜讀 · 開':'夜讀 · 關')+'</span>';fx.setTheme(CH[state.i].pal,b);toast(b?'夜讀模式：燈下看長卷':'回到白日長卷');}
+function startExperience(withSound){if(state.started){return;}state.started=true;music.setOn(withSound);syncMusicBtn();coverEl.classList.add('leave');setTimeout(function(){coverEl.style.display='none';},900);go(0,true);state.playing=true;syncPlayBtn();toast(withSound?'古風配樂已奏響，長卷展開':'長卷展開（靜音模式）');const hint=$('#hintTap');hint.classList.add('show');setTimeout(function(){hint.classList.remove('show');},5200);}
+function bindUI(){$('#btnStart').addEventListener('click',function(){startExperience(true);});$('#btnStartMute').addEventListener('click',function(){startExperience(false);});$('#btnMusic').addEventListener('click',function(){music.setOn(!music.on);syncMusicBtn();toast(music.on?'配樂：鳴':'配樂：歇（一鍵靜音）');});$('#btnVoice').addEventListener('click',function(){if(!('speechSynthesis' in window)){toast('此瀏覽器不支援語音朗讀');return;}state.voice=!state.voice;syncVoiceBtn();if(state.voice){speak(CH[state.i]);toast('語音朗讀：開');}else{stopSpeak();toast('語音朗讀：關');}});$('#btnOverview').addEventListener('click',function(){openModal('ovModal');music.uiNote(2);});$('#btnFulltext').addEventListener('click',function(){$('#ftHead').textContent='卷首 · 原文全錄';$('#ftSub').textContent='《禮記·曲禮上》——以十年為一格，量出一生的溫度。';openModal('ftModal');music.uiNote(1);});$('#btnPlay').addEventListener('click',function(){if(state.ended){state.ended=false;go(0,true);}state.playing=!state.playing;syncPlayBtn();music.uiNote(0);});$('#btnPrev').addEventListener('click',function(){go(state.i-1,true);music.uiNote(1);});$('#btnNext').addEventListener('click',function(){if(state.i>=8){finishStory();}else{go(state.i+1,true);}music.uiNote(2);});$('#selSpeed').addEventListener('change',function(e){state.speed=parseFloat(e.target.value);toast('節奏：'+e.target.selectedOptions[0].text);});$('#rngVol').addEventListener('input',function(e){music.setVol(parseFloat(e.target.value));});$('#rngFx').addEventListener('input',function(e){fx.density=parseFloat(e.target.value);});$('#btnNight').addEventListener('click',function(){setNight(!state.night);music.uiNote(3);});$('#btnRandom').addEventListener('click',function(){let n=state.i;while(n===state.i){n=Math.floor(Math.random()*9);}go(n,true);music.uiNote(n);toast('抽到第'+ORD[n]+'幕 · '+CH[n].name);});$('#btnReset').addEventListener('click',function(){state.ended=false;go(0,true);state.playing=true;syncPlayBtn();toast('回到卷首 · 十歲幼學');});$('#btnDownload').addEventListener('click',downloadSVG);$('#ftCopy').addEventListener('click',copyFull);$('#ftDown').addEventListener('click',downloadSVG);$('#ftRestart').addEventListener('click',function(){closeModal();state.ended=false;go(0,true);state.playing=true;syncPlayBtn();});$('#ftClose').addEventListener('click',function(){closeModal();if(state.ended){state.playing=false;syncPlayBtn();}});document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m){closeModal();}});m.querySelector('.modal-x').addEventListener('click',function(){closeModal();});});$('#vernCard').addEventListener('click',function(){if(state.vernPos<state.vernFull.length){state.vernPos=state.vernFull.length;}});$('#glossRow').addEventListener('click',function(e){const b=e.target.closest('.chip');if(!b){return;}openGloss(parseInt(b.dataset.g,10),b);music.uiNote(2);e.stopPropagation();});document.addEventListener('pointerdown',function(e){if(!e.target.closest('#glossPop')&&!e.target.closest('.chip')){closeGloss();}});stage.addEventListener('click',function(e){const pr=e.target.closest('.person');if(pr){showTalk(pr);return;}const r=fxCv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;fx.ripple(x,y,CH[state.i].pal.acc,false);fx.burst(x,y,CH[state.i].pal.fx,8,0.6);music.uiNote(Math.floor(x/160));});stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){const pr=e.target.closest('.person');if(pr){e.preventDefault();showTalk(pr);}}});const box=$('#stageBox');box.addEventListener('pointermove',function(e){const r=box.getBoundingClientRect();par.tx=((e.clientX-r.left)/r.width-0.5)*2;par.ty=((e.clientY-r.top)/r.height-0.5)*2;});box.addEventListener('pointerleave',function(){par.tx=0;par.ty=0;});window.addEventListener('keydown',function(e){const tag=(e.target.tagName||'').toUpperCase();if(e.key==='Escape'){closeModal();closeGloss();return;}if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'){return;}if(!state.started){if(e.key==='Enter'||e.key===' '){e.preventDefault();startExperience(true);}return;}if(state.modal){return;}if(e.key==='ArrowRight'){if(state.i>=8){finishStory();}else{go(state.i+1,true);}}else if(e.key==='ArrowLeft'){go(state.i-1,true);}else if(e.key===' '&&tag!=='BUTTON'){e.preventDefault();state.playing=!state.playing;syncPlayBtn();}else if(e.key==='m'||e.key==='M'){music.setOn(!music.on);syncMusicBtn();}});document.addEventListener('visibilitychange',function(){if(!music.ctx){return;}if(document.hidden){music.ctx.suspend();stopSpeak();}else if(music.on){music.ctx.resume();}});window.addEventListener('resize',function(){fx.resize();});if('speechSynthesis' in window){window.speechSynthesis.getVoices();}}
+const par={x:0,y:0,tx:0,ty:0};
+let lastTs=0;
+function loop(ts){const dt=Math.min(0.05,(ts-lastTs)/1000||0.016);lastTs=ts;const t=ts/1000;fx.update(dt,t);par.x+=(par.tx-par.x)*Math.min(1,dt*4);par.y+=(par.ty-par.y)*Math.min(1,dt*4);if(!reduceMotion){const layers=stage.querySelectorAll('.plx');for(let i=0;i<layers.length;i++){const d=parseFloat(layers[i].getAttribute('data-depth'))||0;const dx=(par.x*22+Math.sin(t*0.3+i)*3)*d;const dy=(par.y*12+Math.cos(t*0.24+i)*2)*d;layers[i].setAttribute('transform','translate('+dx.toFixed(2)+','+dy.toFixed(2)+')');}}if(state.started){if(state.vernPos<state.vernFull.length){state.vernPos=Math.min(state.vernFull.length,state.vernPos+dt*24*state.speed);$('#vernText').textContent=state.vernFull.slice(0,Math.floor(state.vernPos));if(state.vernPos>=state.vernFull.length){$('#noteCard').classList.add('show');$('#vernCard').classList.add('done');}}if(state.playing&&!state.modal&&!state.ended&&!document.hidden){const dur=CH[state.i].dur/state.speed;state.prog+=dt/dur;if(state.prog>=1){if(state.i>=8){state.prog=1;ringSet(1);finishStory();}else{go(state.i+1,false);}}}ringSet(state.prog);}requestAnimationFrame(loop);}
+function boot(){stage=$('#stage');fxCv=$('#fx');coverEl=$('#cover');fx=new FX(fxCv);music=new Music();if(reduceMotion){fx.density=0.4;$('#rngFx').value='0.4';}$('#coverSvg').innerHTML=buildCoverSVG();buildTimeline();bindUI();syncPlayBtn();syncMusicBtn();syncVoiceBtn();$('#btnNight').innerHTML=ICON.moon+'<span>夜讀 · 關</span>';$('#btnPrev').innerHTML=ICON.prev+'<span>上一幕</span>';$('#btnNext').innerHTML=ICON.next+'<span>下一幕</span>';$('#btnRandom').innerHTML=ICON.dice+'<span>隨機一幕</span>';$('#btnReset').innerHTML=ICON.reset+'<span>回卷首</span>';$('#btnDownload').innerHTML=ICON.down+'<span>下載此幕</span>';fx.resize();fx.setTheme(CH[0].pal,false);go(0,false);state.playing=true;syncPlayBtn();requestAnimationFrame(function(ts){lastTs=ts;requestAnimationFrame(loop);});const ro=new ResizeObserver(function(){fx.resize();});ro.observe($('#stageBox'));}
+if(document.readyState!=='loading'){boot();}else{document.addEventListener('DOMContentLoaded',boot);}
+</script>
+</body>
+</html>
